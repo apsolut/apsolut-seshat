@@ -6,7 +6,7 @@ Claude Code plugin that sets up the `.apsolut/` vault: a markdown folder for pro
 
 ## Pointers (private, may be missing from your checkout)
 
-- Plans: `.apsolut/02-plan/`. Current work is the plan with `status: active`
+- Plans: `.apsolut/02-plan/`. Current work is the plan with `status: active`, and the next task is its first unchecked box
 - Decisions: `.apsolut/05-decisions/`. Read before changing something that was decided
 - Knowledge: `.apsolut/06-knowledge/`
 - Library: `.apsolut/04-library/`, source material others wrote
@@ -42,7 +42,8 @@ claude plugin validate .            # plugin manifests are valid
 - Don't rely on an entry marked `outdated` or `superseded`. Follow its `replaced-by:`. Ignore `.apsolut/archive/` unless asked.
 - Before calling work done, update the entries it made wrong, or mark them `outdated`.
 - Write each fact once and link to it. Don't copy what the code already says; name the file instead.
-- When direction changes, run `/apsolut-maintain` with what changed.
+- When direction changes: write the new decision, mark the old one `superseded` with `replaced-by:`, then list every entry built on it and ask what to do with each.
+- When asked to clean up: list broken links, numbers used twice, notes about code that's gone, and finished or outdated entries. Change nothing before the user agrees.
 - Reports are never rewritten or pruned. Add a dated correction.
 
 ## Changing the vault

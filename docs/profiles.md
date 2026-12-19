@@ -22,7 +22,7 @@
 notes (raw → exploring → planned) → tasks → done
 ```
 
-Tasks are cut from a plan, and each one explains itself. `/apsolut-plan` offers to cut them for you.
+Tasks are cut from a plan, and each one explains itself. `/apsolut-seshat:apsolut-plan` offers to cut them for you.
 
 ## Conventions
 

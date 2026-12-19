@@ -55,7 +55,7 @@ Done when: <criteria>
 ✅ 004-recipe-schema-migration    (done)
 ❌ "export to PDF"                (step not sliced into a task yet)
 
-Next move: /apsolut-next → 005
+Next move: /apsolut-seshat:apsolut-next → 005
 ```
 
 ## Pass 6: Offer (don't do without approval)

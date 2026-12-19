@@ -1,11 +1,11 @@
 # Working on this repo
 
 ```
-commands/                    the /apsolut-next, -plan and -maintain commands
+commands/                    the plan, next and maintain commands
 docs/                        details behind the README
 skills/apsolut-seshat/
 ├── SKILL.md                 how the vault gets set up
-├── scripts/vault-check.mjs  the check behind /apsolut-maintain
+├── scripts/vault-check.mjs  the check behind the maintain command
 └── references/
     ├── profiles.md          layout of each profile, and which template goes where
     ├── agents-md.md         becomes the project's AGENTS.md

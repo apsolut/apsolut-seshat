@@ -254,7 +254,7 @@ Compare existing layout against that profile. Report:
 - **davinci with extra numbered folders** the user added (e.g. `09-content/`): leave them, never renumber.
 - **davinci with un-numbered `screenshots/`/`files/`** (an older davinci setup): do **not** flag or "fix" these — some davinci projects deliberately added them. Treat as "present but not in profile — leave them."
 - **davinci in the older layout** (no `_files/`, lists of files in `000-template.md`, HTML reports next to each other): it still works. Leave it and keep following the rules in that vault's own templates. Mention the newer layout once, and convert only if the user asks: new entries first, old folders only if they want to update every link.
-- Run the check from `/apsolut-maintain` and include its result.
+- Run the check from `/apsolut-seshat:apsolut-maintain` and include its result.
 
 Ask user before adding. **Never delete.**
 

@@ -35,5 +35,5 @@ tags:
 - [[02-plan/]]
 
 <!--
-Write the why, not just the what. If this replaces an older decision, say what was tried and why it stopped making sense, or someone will suggest it again in six months. Then mark the old one superseded and run the change-of-direction routine in /apsolut-maintain.
+Write the why, not just the what. If this replaces an older decision, say what was tried and why it stopped making sense, or someone will suggest it again in six months. Then mark the old one superseded and follow "When direction changes" in AGENTS.md.
 -->

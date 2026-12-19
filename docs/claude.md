@@ -31,4 +31,4 @@ Keep it under about 60 lines, because it's loaded every session. Architecture, A
 
 ## The check
 
-`/apsolut-maintain` runs a small script that only reads. It needs Node; without it Claude does the same checks by searching. A script can't notice a reason that quietly stopped being true. That's what `03-audits/` is for.
+`/apsolut-seshat:apsolut-maintain` runs a small script that only reads. It needs Node; without it Claude does the same checks by searching. A script can't notice a reason that quietly stopped being true. That's what `03-audits/` is for.
