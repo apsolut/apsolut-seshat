@@ -31,7 +31,7 @@ claude plugin validate .            # plugin manifests are valid
 
 ## Entries
 
-- Every entry is `NNN-name.md`. Everything else it needs is in `_files/NNN-name/` in the same folder, with exactly the same name. No exceptions.
+- Every entry is `NNN-name.md`. Everything else it needs is in `_files/NNN-name/` in the same folder, with exactly the same name. Only quick screenshots in `08-screenshots/_files/000-unsorted/` need no entry.
 - To find something, search the `summary:` lines. Open `_files/` only when an entry points there, and never load it whole.
 - A new entry gets the folder's highest number plus one, archived ones included. Never reuse or renumber. Start from the folder's `000-template.md`, and always fill in `summary:` and `status:`.
 - Moving, renaming or archiving an entry means moving its `.md` and its `_files/` folder together, and updating links to it.
