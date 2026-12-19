@@ -1,7 +1,6 @@
 {
   "name": "apsolut-seshat",
-  "version": "0.1.0",
-  "description": "The .apsolut/ convention — a markdown vault for project notes, decisions, ops, and fires. Works on weekend projects, scales to teams.",
+  "description": "The .apsolut/ convention — a markdown vault for project ideas, plans, decisions, and audits. Works on weekend projects, scales to teams.",
   "author": {
     "name": "apsolut"
   },

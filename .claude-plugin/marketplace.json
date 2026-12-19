@@ -7,7 +7,7 @@
     {
       "name": "apsolut-seshat",
       "source": "./",
-      "description": "The .apsolut/ convention — a markdown vault for project notes, decisions, ops, and fires."
+      "description": "The .apsolut/ convention — a markdown vault for project ideas, plans, decisions, and audits."
     }
   ]
 }

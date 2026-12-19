@@ -1,5 +1,18 @@
 # Lines to append to project `.gitignore`
 
+Which lines to add depends on whether the vault is private or committed (the question in `SKILL.md` step 2).
+
+## Private vault
+
+```gitignore
+# apsolut: private vault, not in git
+.apsolut/
+```
+
+Nothing else is needed: rules for subfolders do nothing under a fully ignored folder. A private vault has no history and no backup.
+
+## Committed vault
+
 **bare / minimal / standard / full** — un-numbered drop zones:
 
 ```gitignore
@@ -10,17 +23,17 @@
 !.apsolut/files/.gitkeep
 ```
 
-**davinci** — numbered binary folders (keep each `000-template.md`):
+**davinci** (default) — the `.md` descriptions stay in git, the files in `_files/` don't:
 
 ```gitignore
-# apsolut (davinci): keep the binary folders + their templates, ignore the binaries
+# apsolut (davinci): keep the descriptions, ignore the binaries
 .apsolut/07-files/*
-!.apsolut/07-files/000-template.md
+!.apsolut/07-files/*.md
 .apsolut/08-screenshots/*
-!.apsolut/08-screenshots/000-template.md
+!.apsolut/08-screenshots/*.md
 ```
 
-## What to keep in git vs ignore
+### What to keep in git vs ignore
 
 | Path                       | Status     | Why                                                       |
 |----------------------------|------------|-----------------------------------------------------------|
@@ -29,14 +42,12 @@
 | `.apsolut/screenshots/*`   | ignore     | ephemeral bug/UI screenshots — drop, reference inline, discard |
 | `.apsolut/files/`          | keep dir   | tracked folder so collaborators see it exists             |
 | `.apsolut/files/*`         | ignore     | PDFs, audio, exports — most are throwaway                 |
-| `.apsolut/07-files/000-template.md`, `.apsolut/08-screenshots/000-template.md` | keep | davinci's numbered binary folders — template stays tracked so the folder exists |
-| `.apsolut/07-files/*`, `.apsolut/08-screenshots/*` | ignore | davinci binaries — same throwaway-by-default rule as `files/`+`screenshots/` |
+| `.apsolut/07-files/*.md`, `.apsolut/08-screenshots/*.md` | keep | davinci descriptions: what each file is, even when the file itself isn't in git |
+| the rest of `.apsolut/07-files/`, `.apsolut/08-screenshots/` | ignore | davinci binaries, same rule as `files/`+`screenshots/` |
 
-Markdown folders (01-ideas/, 02-plan/, 03-audits/, etc.) are kept by default — use subfolders (active/, archive/, raw/) for volume without polluting git. |
+In the other davinci folders everything is kept, `_files/` included.
 
 If a binary matters long-term (evidence for a fire entry, a signed contract PDF, a design export referenced from `decisions/`), force-add it with `git add -f path/to/file`.
-
-Use `03-audits/` (davinci) or synthesis for periodic reviews after changes — this helps keep the "live" vault clean without external tools.
 
 ## Legacy: top-level `artifacts/`
 

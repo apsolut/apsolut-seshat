@@ -2,7 +2,69 @@
 
 The [README](README.md) explains the convention; `skills/apsolut-seshat/references/profiles.md` is the canonical scaffold. This file shows the part neither can: a vault that's been **lived in** for a few weeks.
 
-One fictional project runs through bare→full: **mealdrop** — a meal-planning app that imports recipes from YouTube. The davinci example is a separate solo-research notebook, because that's what davinci is for.
+davinci, the default, comes first: a solo-research notebook. A second fictional project then runs through bare→full: **mealdrop**, a meal-planning app that imports recipes from YouTube.
+
+---
+
+## davinci *(default)*
+
+Solo research into generative sound art. All numbered, no fires. Every entry is an `.md`, and its files are in `_files/` under the same name.
+
+```
+.apsolut/
+├── 01-ideas/
+│   └── 001-what-if-rain-data-drove-synths.md
+├── 02-plan/
+│   └── 001-prototype-rain-to-midi.md         # status: active — steps, done-when
+├── 03-audits/
+│   └── 001-review-after-synth-refactor.md    # synthesis + review of plans
+├── 04-library/
+│   └── 001-xenakis-formalized-music-excerpts.md
+├── 05-decisions/
+│   └── 001-supercollider-over-max.md
+├── 06-knowledge/
+│   └── 001-midi-cc-cheatsheet.md
+├── 07-files/
+│   ├── _files/001-berlin-rain-recording/rain.wav
+│   └── 001-berlin-rain-recording.md          # what it is, where it came from
+├── 08-screenshots/
+│   ├── _files/000-unsorted/                  # quick shots, no entry needed
+│   ├── _files/001-ikeda-datamatics/ref.png
+│   └── 001-ikeda-datamatics.md
+└── 09-reports/
+    ├── _files/001-midi-latency/report.html   # charts, open in a browser
+    └── 001-midi-latency.md                   # the answer, key numbers, source
+```
+
+### The flow, end to end (davinci)
+
+**1. An idea, raw then explored**: `01-ideas/001-what-if-rain-data-drove-synths.md` starts as a brain dump, then weighs two options: SuperCollider or Max.
+
+**2. Committed as a plan**: `02-plan/001-prototype-rain-to-midi.md`. This is the one file Claude Code reads for the session:
+
+```markdown
+---
+id: 02-plan/001
+summary: Prototype that plays one hour of rainfall as MIDI.
+status: active
+from: "[[01-ideas/001-what-if-rain-data-drove-synths]]"
+---
+# Turn rain data into MIDI
+
+## steps
+- [x] load one hour of rainfall data
+- [ ] map intensity to note density
+- [ ] send MIDI to a synth
+
+## done when
+- one hour of rain plays back as 60 seconds of MIDI
+```
+
+`/apsolut-next` picks up the first unchecked step. `/apsolut-plan` shows how far along the plan is.
+
+**3. A decision gets locked**: `05-decisions/001-supercollider-over-max.md` records why Max lost, and cites the numbers in `09-reports/001-midi-latency.md`. Claude then suggests pruning what that made obsolete, and you confirm.
+
+**4. An audit after the work**: `03-audits/001-review-after-synth-refactor.md` checks what changed and what still holds. What's worth keeping goes into `06-knowledge/`.
 
 ---
 
@@ -12,7 +74,7 @@ Three files, no folders. Entries are sections inside each file.
 
 ```
 .apsolut/
-├── TASKS.md          # checklist — "import youtube playlist", "fix login redirect"
+├── TASKS.md          # entries under next/doing/done — "import youtube playlist", "fix login redirect"
 ├── DECISIONS.md      # 4 entries — "chose SQLite", "no user accounts for MVP"…
 ├── FIRES.md          # 1 entry — "youtube quota hit on day 2 (near-miss)"
 ├── screenshots/      # login-broken.png  ← gitignored, referenced inline
@@ -44,7 +106,7 @@ Same three concerns, now one file per entry.
 └── files/
 ```
 
-## standard *(default)*
+## standard
 
 Adds the capture pipeline (`notes/`), reference (`docs/`, `services/`), and ops.
 
@@ -117,36 +179,9 @@ Adds the capture pipeline (`notes/`), reference (`docs/`, `services/`), and ops.
 └── files/
 ```
 
-## davinci *(parallel track)*
-
-A different project — solo research into generative sound art. All numbered, no fires, binaries in numbered folders with manifests.
-
-```
-.apsolut/
-├── 01-ideas/
-│   └── 001-what-if-rain-data-drove-synths.md
-├── 02-plan/
-│   └── 001-prototype-rain-to-midi.md         # status: active — steps, done-when
-├── 03-audits/
-│   └── 001-review-after-synth-refactor.md    # synthesis + review of plans
-├── 04-library/
-│   └── 001-xenakis-formalized-music-excerpts.md
-├── 05-decisions/
-│   └── 001-supercollider-over-max.md
-├── 06-knowledge/
-│   └── 001-midi-cc-cheatsheet.md
-├── 07-files/
-│   ├── 000-template.md                       # MANIFEST — table: one row per kept binary
-│   └── field-recording-berlin-rain.wav       # git add -f'd, row in manifest
-└── 08-screenshots/
-    ├── 000-template.md                       # MANIFEST + intent subfolders
-    ├── inspiration/ryoji-ikeda-datamatics.png
-    └── bugs/                                  # ephemeral — empty right now, good
-```
-
 ---
 
-## The flow, end to end
+## The flow, end to end (standard)
 
 How one idea moved through the standard-profile vault above:
 
@@ -172,7 +207,7 @@ status: promoted
 ## planned
 - problem: meal plan exists, ingredients don't aggregate
 - how: data model first, then UI
-- tasks: [[tasks/next/005-shopping-list-data-model]], [[tasks/next/006-shopping-list-ui]]
+- tasks: [[005-shopping-list-data-model]], [[006-shopping-list-ui]]
 - done when: weekly plan exports a deduplicated ingredient list
 ```
 
