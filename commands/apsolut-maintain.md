@@ -5,15 +5,17 @@ Do NOT read every file into context.
 
 If `$ARGUMENTS` describes a change of direction ("we now sell to small shops"), go to **Change of direction**. Otherwise start at Pass 1.
 
+`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `<!-- apsolut-seshat:`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
+
 Projects can change their layout and naming. If `AGENTS.md` or a folder's `000-template.md` describes a different rule, that one counts.
 
 ## Pass 1: Run the check
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/skills/apsolut-seshat/scripts/vault-check.mjs" .apsolut
+node "${CLAUDE_PLUGIN_ROOT}/skills/apsolut-seshat/scripts/vault-check.mjs"
 ```
 
-It only reads. It finds entries and files that don't belong together, numbers used twice, missing summaries, broken links, entries that rely on outdated ones, notes about code files that no longer exist, and cleanup candidates. Add `--all` for the full list.
+It finds the vault folder by itself; if there are several, add the right one at the end. It only reads. It finds entries and files that don't belong together, numbers used twice, missing summaries, broken links, entries that rely on outdated ones, notes about code files that no longer exist, and cleanup candidates. Add `--all` for the full list.
 
 If that path isn't filled in, find `vault-check.mjs` in the plugin's folder. If Node isn't installed, say so and do the same checks with your built-in search tools (not shell `grep` or `find`), including gitignored files and skipping `000-*`, `_files/` and `archive/`.
 

@@ -35,7 +35,7 @@ Execute steps in order. Read templates from `references/` in this skill director
 ### Step 1 — Detect state
 
 Check at project root:
-- `.apsolut/` directory
+- `.apsolut/` directory, **or a vault under another name**: the folder `AGENTS.md` points to, a dot folder whose `README.md` starts with `<!-- apsolut-seshat:`, or (older vaults) one that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. If there is one, that is the vault: use audit mode, never create a second one
 - `.claude/` directory
 - `README.md`, `.gitignore`
 - `AGENTS.md`, `CLAUDE.md` **and** `.claude/CLAUDE.md`
@@ -67,7 +67,14 @@ If the user prefers the bare→full track but hasn't picked a size, recommend ba
 
 Tell the user which profile will be used and let them change it. Then ask:
 - `{{ONE_LINE_DESCRIPTION}}` — what does this project do?
+- **What should the folder be called?** Default `.apsolut`. Suggest the project, company or user name if that's easier to remember, e.g. `.mealdrop`. See below.
 - **Commit the vault, or keep it private?** See below. Always ask for a new vault, especially in a public repo.
+
+#### Folder name
+
+- Starts with a dot, then lowercase letters, numbers and dashes. Not a name a tool already uses (`.git`, `.github`, `.claude`, `.vscode`, ...) and not a folder that exists.
+- With another name, write that name everywhere these instructions and the files you generate say `.apsolut`: the folder itself, `AGENTS.md`, `README.md`, `.gitignore` and the `git check-ignore` probe. `AGENTS.md` is how the other commands find it.
+- **Renaming an existing vault:** rename the folder (`git mv` if it's in git), then change the name in `AGENTS.md`, `CLAUDE.md`, `README.md` and `.gitignore`. Change `.gitignore` first for a private vault, so its notes are never visible to git. Show the changes and ask before you start.
 
 #### Private or committed
 
@@ -88,14 +95,14 @@ If the vault is already ignored by a rule the user didn't just choose (e.g. a gl
 ### Step 3 — Create `.apsolut/`
 
 **davinci profile (default):**
-- Copy `references/templates/davinci/` to `.apsolut/` as it is. It holds the 9 numbered folders, each with its `000-template.md`
+- Copy `references/templates/davinci/` to `.apsolut/` as it is. It holds a short `README.md` and the 9 numbered folders, each with its `000-template.md`
 - Every entry is `NNN-name.md`; anything else it needs goes in `_files/NNN-name/` beside it. Don't create `_files/` now, it appears with the first entry that needs it
 - **Do not** create the un-numbered `screenshots/`/`files/` drop zones — davinci keeps binaries in numbered `07-files/`+`08-screenshots/` instead (Step 3b is skipped for davinci)
 - **Do not** create `fires/` — davinci has no incident track
 - Apply the davinci gitignore block in [Step 4](#step-4--update-gitignore)
 
 **bare profile:**
-- Copy `references/templates/bare/` to `.apsolut/` as it is: `TASKS.md`, `DECISIONS.md`, `FIRES.md`
+- Copy `references/templates/bare/` to `.apsolut/` as it is: `README.md`, `TASKS.md`, `DECISIONS.md`, `FIRES.md`
 - Create `.apsolut/screenshots/.gitkeep` and `.apsolut/files/.gitkeep` (see Step 3b)
 - No other subdirectories.
 
@@ -206,6 +213,7 @@ If exists, skip.
 ## apsolut-seshat complete
 
 Profile: <davinci|bare|minimal|standard|full>
+Folder: <.apsolut or the chosen name>
 Vault: <committed | private — no history, no backup>
 
 ### Created
@@ -238,6 +246,7 @@ Compare existing layout against that profile. Report:
 - Missing for this profile (offer to add)
 - Present but not in this profile (likely from a richer profile — leave them)
 - Missing `000-template.md` in any present folder (offer to add)
+- Missing `README.md` with the `<!-- apsolut-seshat: ... -->` line (offer to add; if there is a README of their own, offer to put only that line at the top)
 - Missing pointers: no `AGENTS.md`, or a `CLAUDE.md` that doesn't import it (offer the [Step 5](#step-5--agentsmd-and-claudemd) lines)
 - Missing binary drop zones (offer to add): for bare/minimal/standard/full → `.apsolut/screenshots/` + `.apsolut/files/`; for davinci → `.apsolut/07-files/` + `.apsolut/08-screenshots/`
 - Legacy `project/artifacts/` at project root (note: convention moved binaries into `.apsolut/` — `files/` for bare→full, `07-files/` for davinci. Suggest moving contents — don't auto-move, may break tooling that points at the old path)

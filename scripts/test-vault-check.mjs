@@ -93,6 +93,23 @@ try {
   r = run(T)
   assert.match(r.stdout, /Number used twice \(1\)/)
   assert.match(r.stdout, /Problems: 1\n/)
+  // 5. a renamed vault is found, other dot folders aren't mistaken for one, and two are reported
+  const N = path.join(root, 'named')
+  put('named/.mealdrop/02-plan/001-a.md')
+  put('named/.claude/settings.json', {}, '{}')
+  put('named/.other-tool/TASKS.md')
+  const bare = () => spawnSync(process.execPath, [check], { cwd: N, encoding: 'utf8' })
+  assert.match(bare().stdout, /1 entries in .*\/\.mealdrop\n/)
+  put('named/.second/tasks/next/001-a.md')
+  assert.equal(bare().status, 2)
+  assert.match(bare().stderr, /\.mealdrop, \.second/)
+  // 6. the README tag settles it, whatever else is there
+  put('named/.mealdrop/README.md', {}, '')
+  fs.writeFileSync(path.join(N, '.mealdrop/README.md'), fs.readFileSync(path.join(repo, 'skills/apsolut-seshat/references/templates/davinci/README.md')))
+  put('named/.mentions/README.md', {}, 'Made with [apsolut-seshat](https://github.com/apsolut/apsolut-seshat).')
+  for (let i = 0; i < 40; i++) put(`named/.tool-${i}/tasks/next/001-a.md`)
+  assert.match(bare().stdout, /1 entries in .*\/\.mealdrop\n/)
+  for (const t of ['davinci', 'bare', 'shared']) assert.match(fs.readFileSync(path.join(repo, `skills/apsolut-seshat/references/templates/${t}/README.md`), 'utf8'), /^<!-- apsolut-seshat: /)
   console.log('OK: vault-check reports every rule, and nothing on a correct vault')
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

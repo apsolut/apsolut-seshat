@@ -1,13 +1,33 @@
 #!/usr/bin/env node
-// Read-only check of an .apsolut/ vault. Never changes a file.
-// usage: node vault-check.mjs [vault folder, default .apsolut] [--all]
+// Read-only check of an .apsolut/ vault (or whatever the project named it). Never changes a file.
+// usage: node vault-check.mjs [vault folder, found by itself if left out] [--all]
 // exit 0 = no problems (there may still be cleanup candidates), 1 = problems, 2 = no vault
 import fs from 'node:fs'
 import path from 'node:path'
 
 const args = process.argv.slice(2)
 const showAll = args.includes('--all')
-const vault = path.resolve(args.find((a) => !a.startsWith('--')) ?? '.apsolut')
+const isVault = (d) => {
+  const has = (f) => fs.existsSync(path.join(d, f))
+  return has('tasks/next') || (has('TASKS.md') && has('DECISIONS.md')) || fs.readdirSync(d).some((f) => /^\d{2}-(ideas|plan)$/.test(f))
+}
+const tagged = (d) => {
+  const f = path.join(d, 'README.md')
+  return fs.existsSync(f) && /^\uFEFF?<!-- apsolut-seshat:/.test(fs.readFileSync(f, 'utf8'))
+}
+const findVault = () => {
+  const dots = fs.readdirSync('.', { withFileTypes: true }).filter((e) => e.isDirectory() && /^\.[^.]/.test(e.name))
+  let found = dots.filter((e) => tagged(e.name))
+  // vaults from before the README: the default name, then anything that looks like one
+  if (!found.length && fs.existsSync('.apsolut')) return '.apsolut'
+  if (!found.length) found = dots.filter((e) => isVault(e.name))
+  if (found.length > 1) {
+    console.error(`More than one possible vault, name one: ${found.map((e) => e.name).join(', ')}`)
+    process.exit(2)
+  }
+  return found[0]?.name ?? '.apsolut'
+}
+const vault = path.resolve(args.find((a) => !a.startsWith('--')) ?? findVault())
 if (!fs.existsSync(vault)) {
   console.error(`No vault at ${vault}`)
   process.exit(2)
@@ -35,7 +55,7 @@ const others = [] // numbered files that are not .md
     }
     const base = e.name.replace(/\.(md|html)$/i, '')
     known.set(base, [...(known.get(base) ?? []), p])
-    if (e.name.startsWith('000-') || raw(rel(p))) continue
+    if (e.name.startsWith('000-') || rel(p) === 'README.md' || raw(rel(p))) continue
     if (!/\.md$/i.test(e.name)) {
       others.push(rel(p))
       continue
