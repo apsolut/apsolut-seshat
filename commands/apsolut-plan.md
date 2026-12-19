@@ -3,6 +3,8 @@
 Find the most recent active plan, cross-reference its tasks, report progress.
 Do NOT read every file. Search frontmatter first, open one plan file.
 
+`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise it's the dot folder in the project root that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`.
+
 ## Pass 1: Detect layout (glob only)
 
 If `AGENTS.md` or `CLAUDE.md` points to different folders, use those: projects can change their layout. The number in front of a folder can differ too (`03-plan/` is the same as `02-plan/`).

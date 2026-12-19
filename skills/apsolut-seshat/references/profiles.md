@@ -1,6 +1,6 @@
 # Profile manifests
 
-Canonical layout per profile. Source of truth for what `/apsolut-seshat` creates.
+Canonical layout per profile. The folder is called `.apsolut/` unless the user picked another name. Source of truth for what `/apsolut-seshat` creates.
 
 ## davinci *(default, parallel track)*
 

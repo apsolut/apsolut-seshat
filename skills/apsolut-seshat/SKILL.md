@@ -35,7 +35,7 @@ Execute steps in order. Read templates from `references/` in this skill director
 ### Step 1 — Detect state
 
 Check at project root:
-- `.apsolut/` directory
+- `.apsolut/` directory, **or a vault under another name**: the folder `AGENTS.md` points to, or a dot folder that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. If there is one, that is the vault: use audit mode, never create a second one
 - `.claude/` directory
 - `README.md`, `.gitignore`
 - `AGENTS.md`, `CLAUDE.md` **and** `.claude/CLAUDE.md`
@@ -67,7 +67,14 @@ If the user prefers the bare→full track but hasn't picked a size, recommend ba
 
 Tell the user which profile will be used and let them change it. Then ask:
 - `{{ONE_LINE_DESCRIPTION}}` — what does this project do?
+- **What should the folder be called?** Default `.apsolut`. Suggest the project, company or user name if that's easier to remember, e.g. `.mealdrop`. See below.
 - **Commit the vault, or keep it private?** See below. Always ask for a new vault, especially in a public repo.
+
+#### Folder name
+
+- Starts with a dot, then lowercase letters, numbers and dashes. Not a name a tool already uses (`.git`, `.github`, `.claude`, `.vscode`, ...) and not a folder that exists.
+- With another name, write that name everywhere these instructions and the files you generate say `.apsolut`: the folder itself, `AGENTS.md`, `README.md`, `.gitignore` and the `git check-ignore` probe. `AGENTS.md` is how the other commands find it.
+- **Renaming an existing vault:** rename the folder (`git mv` if it's in git), then change the name in `AGENTS.md`, `CLAUDE.md`, `README.md` and `.gitignore`. Change `.gitignore` first for a private vault, so its notes are never visible to git. Show the changes and ask before you start.
 
 #### Private or committed
 
@@ -206,6 +213,7 @@ If exists, skip.
 ## apsolut-seshat complete
 
 Profile: <davinci|bare|minimal|standard|full>
+Folder: <.apsolut or the chosen name>
 Vault: <committed | private — no history, no backup>
 
 ### Created

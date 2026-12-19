@@ -93,6 +93,16 @@ try {
   r = run(T)
   assert.match(r.stdout, /Number used twice \(1\)/)
   assert.match(r.stdout, /Problems: 1\n/)
+  // 5. a renamed vault is found, other dot folders aren't mistaken for one, and two are reported
+  const N = path.join(root, 'named')
+  put('named/.mealdrop/02-plan/001-a.md')
+  put('named/.claude/settings.json', {}, '{}')
+  put('named/.other-tool/TASKS.md')
+  const bare = () => spawnSync(process.execPath, [check], { cwd: N, encoding: 'utf8' })
+  assert.match(bare().stdout, /1 entries in .*\/\.mealdrop\n/)
+  put('named/.second/tasks/next/001-a.md')
+  assert.equal(bare().status, 2)
+  assert.match(bare().stderr, /\.mealdrop, \.second/)
   console.log('OK: vault-check reports every rule, and nothing on a correct vault')
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

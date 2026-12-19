@@ -1,13 +1,26 @@
 #!/usr/bin/env node
-// Read-only check of an .apsolut/ vault. Never changes a file.
-// usage: node vault-check.mjs [vault folder, default .apsolut] [--all]
+// Read-only check of an .apsolut/ vault (or whatever the project named it). Never changes a file.
+// usage: node vault-check.mjs [vault folder, found by itself if left out] [--all]
 // exit 0 = no problems (there may still be cleanup candidates), 1 = problems, 2 = no vault
 import fs from 'node:fs'
 import path from 'node:path'
 
 const args = process.argv.slice(2)
 const showAll = args.includes('--all')
-const vault = path.resolve(args.find((a) => !a.startsWith('--')) ?? '.apsolut')
+const isVault = (d) => {
+  const has = (f) => fs.existsSync(path.join(d, f))
+  return has('tasks/next') || (has('TASKS.md') && has('DECISIONS.md')) || fs.readdirSync(d).some((f) => /^\d{2}-(ideas|plan)$/.test(f))
+}
+const findVault = () => {
+  if (fs.existsSync('.apsolut')) return '.apsolut'
+  const found = fs.readdirSync('.', { withFileTypes: true }).filter((e) => e.isDirectory() && /^\.[^.]/.test(e.name) && isVault(e.name))
+  if (found.length > 1) {
+    console.error(`More than one possible vault, name one: ${found.map((e) => e.name).join(', ')}`)
+    process.exit(2)
+  }
+  return found[0]?.name ?? '.apsolut'
+}
+const vault = path.resolve(args.find((a) => !a.startsWith('--')) ?? findVault())
 if (!fs.existsSync(vault)) {
   console.error(`No vault at ${vault}`)
   process.exit(2)

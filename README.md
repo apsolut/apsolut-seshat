@@ -5,6 +5,8 @@ Named for the Egyptian goddess of records, measurement, and architecture.
 
 Works on weekend projects, scales to teams.
 
+> **Name it after yourself.** `.apsolut` is only the default. If `.yourcompany`, `.yourname` or `.yourproject` is easier to remember, say so at setup, or ask Claude to rename the vault later. The commands find it under any name. This README writes `.apsolut` throughout.
+
 > Standalone — works on its own. Optional pairing: [apsolut-cortex](https://github.com/apsolut/apsolut-cortex) for Claude's cross-project memory. [apsolut-agents](https://github.com/apsolut/apsolut-agents) does the work; Seshat holds the notes.
 
 ## Get started
@@ -22,6 +24,7 @@ Then in any project:
 /apsolut-seshat           # davinci, the default: 9 numbered folders
 /apsolut-seshat bare      # 3 files at .apsolut/ root, no folders
 /apsolut-seshat standard  # 7 folders, with ops, services and fires
+/apsolut-seshat call the folder .mycompany
 ```
 
 The vault comes with a command family — type `/apsolut` to see them all:
