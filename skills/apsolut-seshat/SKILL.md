@@ -1,7 +1,7 @@
 ---
 name: apsolut-seshat
-description: Scaffold the .apsolut/ vault into the current project. Pick a profile (bare/minimal/standard/full/davinci), create the files + folders + CLAUDE.md + binary drop zones. Idempotent — audits and reports gaps if .apsolut/ already exists.
-argument-hint: [bare|minimal|standard|full|davinci]
+description: Scaffold the .apsolut/ vault into the current project. Uses the davinci profile unless another is named (bare/minimal/standard/full), creates the files + folders + AGENTS.md/CLAUDE.md + binary drop zones. Asks whether the vault is committed or private. Idempotent — audits and reports gaps if .apsolut/ already exists.
+argument-hint: [davinci|bare|minimal|standard|full]
 ---
 
 # apsolut-seshat
@@ -12,19 +12,19 @@ Scaffold the `.apsolut/` vault for any project, sized by profile.
 
 ## Trigger
 
-User invokes `/apsolut-seshat` (optionally with a profile: `/apsolut-seshat bare`, `minimal`, `standard`, `full`, `davinci`).
+User invokes `/apsolut-seshat` (davinci), optionally with another profile: `/apsolut-seshat bare`, `minimal`, `standard`, `full`.
 
 ## Profiles
 
 | Profile      | What you get                                                                                                                                                       | Use when                                                  |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| **davinci** *(default)* | 9 numbered folders: `01-ideas/` … `06-knowledge/`, `07-files/` + `08-screenshots/` for binaries, and `09-reports/` for dated measurements. No fires. No un-numbered drop zones | Any project, unless you want the bare→full layout (notebook/sketchbook mindset) |
 | **bare**     | 3 files at `.apsolut/` root: `TASKS.md`, `DECISIONS.md`, `FIRES.md` — no folders                                                                                    | Weekend project, < 10 entries total                       |
 | **minimal**  | folders: `tasks/`, `decisions/`, `fires/`                                                                                                                            | Promote from bare when any one file > ~10 entries         |
-| **standard** *(default)* | minimal + `notes/`, `docs/`, `services/`, `ops/`                                                                                                       | Most active projects                                      |
+| **standard** | minimal + `notes/`, `docs/`, `services/`, `ops/`                                                                                                       | Active projects that need ops, services and fires                                      |
 | **full**     | standard + split `notes/` → `inbox/`+`explore/`+`plans/`, split `ops/` → `guides/`+`runbooks/`+`rules/`, inbox subfolders (bookmarks, bugs, feedback, ideas, meetings, voice) | Team project with planning ceremonies + ongoing ops       |
-| **davinci**  | 8 numbered folders: `01-ideas/` … `06-knowledge/`, plus `07-files/` + `08-screenshots/` for binaries. No fires. No un-numbered drop zones | Solo creative or research work (notebook/sketchbook mindset) |
 
-davinci is a parallel track, not on the bare→full promotion path. It has no `fires/`, and instead of the shared un-numbered `screenshots/`+`files/` zones it keeps binaries in its own numbered folders — `07-files/` (cold) and `08-screenshots/` (hot) — so the vault stays an all-numbered notebook. `01-ideas/` for raw+exploration, `02-plan/` for committed specs, `03-audits/` for reviews/synthesis after changes (agentic review, combat slop and comprehension debt).
+davinci is a parallel track, not on the bare→full promotion path. It has no `fires/`, and instead of the shared un-numbered `screenshots/`+`files/` zones it keeps binaries in its own numbered folders — `07-files/` (cold) and `08-screenshots/` (hot) — so the vault stays an all-numbered notebook. `01-ideas/` for raw+exploration, `02-plan/` for committed specs, `03-audits/` for reviews/synthesis after changes, `09-reports/` for dated measurements.
 
 See `references/profiles.md` for the canonical manifest.
 
@@ -37,7 +37,9 @@ Execute steps in order. Read templates from `references/` in this skill director
 Check at project root:
 - `.apsolut/` directory
 - `.claude/` directory
-- `README.md`, `CLAUDE.md`, `.gitignore`
+- `README.md`, `.gitignore`
+- `AGENTS.md`, `CLAUDE.md` **and** `.claude/CLAUDE.md`
+- Whether this is a git repo, and whether the vault is private (see [Private or committed](#private-or-committed))
 - Project metadata: `package.json`, `Cargo.toml`, `pyproject.toml`, `go.mod`, `composer.json`
 
 States:
@@ -45,52 +47,63 @@ States:
 | Detected                                                                | Action                                                                                                            |
 |-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | `.apsolut/` does not exist                                              | Proceed to Step 2                                                                                                 |
-| `.apsolut/` exists matching current spec                                | **Audit mode** — compare against chosen profile, report gaps, ask before adding                                   |
+| `.apsolut/` exists matching current spec                                | **Audit mode** — compare against the named profile, or the one the vault already uses if none was named; report gaps, ask before adding                                   |
 | `.apsolut/brain/` exists (very old convention)                          | **Stop and warn.** Tell user to rename to `.apsolut-old/` and re-run init. Don't merge automatically              |
-| `.apsolut/` has `inbox/` or `guides/` (pre-collapse layout)             | Tell user the spec moved on — they're on the old maximalist layout. Suggest splitting/merging by hand, or staying on it (it still works)             |
-| `.apsolut/` has `blueprints/` (pre-rename)                              | Folder was renamed to `plans/` (stage `blueprinted` → `planned`). Suggest `git mv blueprints plans` — don't auto-rename. Old name still works        |
+| `.apsolut/` has `blueprints/` (pre-rename)                              | Folder was renamed to `plans/` (stage `blueprinted` → `planned`). Suggest renaming it — don't auto-rename. Old name still works        |
 
 **Never overwrite existing files.**
 
 ### Step 2 — Pick a profile
 
 If `$ARGUMENTS` contains a profile name, use it.
-Otherwise recommend based on detection:
+Otherwise use **davinci** (the default).
+
+If the user prefers the bare→full track but hasn't picked a size, recommend based on detection:
 
 - No `package.json`/`Cargo.toml`, no `tests/`, no `docs/`, < 20 source files → **bare**
 - Single-language repo with tests OR docs → **minimal**
-- Has tests + docs + dependencies → **standard** (default)
+- Has tests + docs + dependencies → **standard**
 - Monorepo, multiple feature areas, or CI workflows → **full**
 
-Confirm with user. Then ask:
+Tell the user which profile will be used and let them change it. Then ask:
 - `{{ONE_LINE_DESCRIPTION}}` — what does this project do?
-- `{{ONE_LINE_GOAL}}` — current goal? (optional)
+- **Commit the vault, or keep it private?** See below. Always ask for a new vault, especially in a public repo.
+
+#### Private or committed
+
+| | Committed | Private |
+|---|---|---|
+| In git | yes, shared with everyone who can see the repo | no, `.apsolut/` is gitignored |
+| History and backup | git keeps it | **none** — say this clearly when the user picks it |
+
+If the repo is public, or you can't tell, point out that notes about security, clients or incidents would be published, and recommend private.
+
+Don't store the choice anywhere; detect it when needed:
+- not a git repo → private
+- `git check-ignore -q .apsolut/x.md` succeeds → private. Probe a file path exactly like this, it works before the folder exists. Don't probe `.apsolut/` with a trailing slash: that can report any folder as ignored.
+- otherwise → committed
+
+If the vault is already ignored by a rule the user didn't just choose (e.g. a global gitignore), tell them instead of assuming they want it.
 
 ### Step 3 — Create `.apsolut/`
 
+**davinci profile (default):**
+- Copy `references/templates/davinci/` to `.apsolut/` as it is. It holds the 9 numbered folders, each with its `000-template.md`
+- Every entry is `NNN-name.md`; anything else it needs goes in `_files/NNN-name/` beside it. Don't create `_files/` now, it appears with the first entry that needs it
+- **Do not** create the un-numbered `screenshots/`/`files/` drop zones — davinci keeps binaries in numbered `07-files/`+`08-screenshots/` instead (Step 3b is skipped for davinci)
+- **Do not** create `fires/` — davinci has no incident track
+- Apply the davinci gitignore block in [Step 4](#step-4--update-gitignore)
+
 **bare profile:**
-- Create `.apsolut/` directory
-- Copy `references/templates/bare-tasks.md` → `.apsolut/TASKS.md`
-- Copy `references/templates/bare-decisions.md` → `.apsolut/DECISIONS.md`
-- Copy `references/templates/bare-fires.md` → `.apsolut/FIRES.md`
-- Create `.apsolut/screenshots/.gitkeep` and `.apsolut/files/.gitkeep` (see [Step 3b](#step-3b--binary-drop-zones-all-profiles))
+- Copy `references/templates/bare/` to `.apsolut/` as it is: `TASKS.md`, `DECISIONS.md`, `FIRES.md`
+- Create `.apsolut/screenshots/.gitkeep` and `.apsolut/files/.gitkeep` (see Step 3b)
 - No other subdirectories.
 
 **minimal / standard / full profiles:**
 - Create folders per `references/profiles.md`
-- For `tasks/`, create three subfolders: `next/`, `doing/`, `done/` — each gets `000-template.md` from `references/templates/tasks-template.md`
-- For each other leaf folder, copy `references/templates/<folder>-template.md` → `<folder>/000-template.md`
-- Create `.apsolut/screenshots/.gitkeep` and `.apsolut/files/.gitkeep` (see [Step 3b](#step-3b--binary-drop-zones-all-profiles))
-- **full only:** create the 6 inbox subfolders (bookmarks, bugs, feedback, ideas, meetings, voice) — each gets a `.gitkeep` and re-uses `inbox-template.md`
-
-**davinci profile:**
-- Create `.apsolut/` directory
-- Create 8 numbered folders: `01-ideas/`, `02-plan/`, `03-audits/`, `04-library/`, `05-decisions/`, `06-knowledge/`, `07-files/`, `08-screenshots/`
-- For each folder, copy the matching `references/templates/davinci-<NN-name>.md` → `<folder>/000-template.md` (e.g. `04-library/` uses `davinci-04-library.md`, `07-files/` uses `davinci-07-files.md`, `08-screenshots/` uses `davinci-08-screenshots.md`)
-- `07-files/` and `08-screenshots/` `000-template.md` are **manifests** — a markdown table the user/Claude fill in (one row per kept binary) so binaries are findable without loading the folder. **Arbitrary subfolders are fully supported and encouraged** (inspiration/, bugs/, playwright/, debug/, client-foo/, or anything the team wants). They are created on demand. Automated/Playwright/test screenshots do **not** go here — they're regenerated test output (stay in the project's test-artifacts dir).
-- **Do not** create the un-numbered `screenshots/`/`files/` drop zones — davinci keeps binaries in numbered `07-files/`+`08-screenshots/` instead (Step 3b is skipped for davinci)
-- **Do not** create `fires/` — davinci has no incident track
-- Apply the davinci gitignore block in [Step 5](#step-5--update-gitignore)
+- Create each entry from the template listed in the **Template map** in `references/profiles.md`. Several folders share one template, so set `id:` from the folder (`tasks/doing/` gets `id: tasks/doing/000`) and fill in the frontmatter the map lists
+- Create `.apsolut/screenshots/.gitkeep` and `.apsolut/files/.gitkeep` (see Step 3b)
+- **full only:** create the 6 inbox subfolders (bookmarks, bugs, feedback, ideas, meetings, voice) — each gets a `.gitkeep`; they share `inbox/000-template.md`
 
 ### Step 3b — Binary drop zones (bare/minimal/standard/full only — skip for davinci)
 
@@ -99,15 +112,22 @@ The bare→full profiles get two un-numbered binary drop zones inside `.apsolut/
 - **`screenshots/`** — hot path. User drops bug/UI screenshots and references them inline in conversation (e.g. "look at .apsolut/screenshots/login-broken.png").
 - **`files/`** — cold storage. PDFs, audio, exports, anything else binary. **Subfolders are fully supported and expected** — user creates `pdfs/`, `docs/`, `audio/`, `client-foo/`, `2026/`, etc. on demand.
 
-Both folders are tracked in git via `.gitkeep`; contents are gitignored — see [Step 5](#step-5--update-gitignore). This is the one exception to the "`.apsolut/` is markdown only" rule, and it replaces the older top-level `artifacts/` folder.
+In a committed vault, both folders are tracked via `.gitkeep` and their contents are gitignored — see [Step 4](#step-4--update-gitignore). This is the one exception to the "`.apsolut/` is markdown only" rule, and it replaces the older top-level `artifacts/` folder.
 
-### Step 4 — (removed)
+### Step 4 — Update `.gitignore`
 
-The old top-level `project/artifacts/` folder is no longer created. Binaries live inside `.apsolut/` (bare→full: see Step 3b; davinci: `07-files/`+`08-screenshots/`). If audit mode detects a legacy `project/artifacts/`, tell the user it still works but suggest moving its contents into the cold-storage folder (`.apsolut/files/` for bare→full, `.apsolut/07-files/` for davinci) — don't auto-move, they may have tooling that points at the old path.
+Skip this step if the project is not a git repo. If `.gitignore` doesn't exist, create it.
 
-### Step 5 — Update `.gitignore`
+**Private vault:** append only this, unless the vault is already ignored. The blocks below do nothing under a fully ignored folder, so leave them out.
 
-If `.gitignore` doesn't exist, create it. Append the block for the chosen track (if not already present):
+```
+# apsolut: private vault, not in git
+.apsolut/
+```
+
+If `git ls-files .apsolut/` lists files, the vault is already committed and an ignore rule won't remove it. Tell the user, and offer `git rm -r --cached .apsolut/` — it keeps the files on disk, but earlier commits still contain them.
+
+**Committed vault:** append the block for the chosen track (if not already present). If another ignore rule covers the vault, put `!.apsolut/` above the block.
 
 **bare/minimal/standard/full:**
 
@@ -119,40 +139,74 @@ If `.gitignore` doesn't exist, create it. Append the block for the chosen track 
 !.apsolut/files/.gitkeep
 ```
 
-**davinci** (numbered binary folders; keep each `000-template.md`):
+**davinci** (the `.md` descriptions stay in git, the files don't):
 
 ```
-# apsolut (davinci): keep the binary folders + their templates, ignore the binaries
+# apsolut (davinci): keep the descriptions, ignore the binaries
 .apsolut/07-files/*
-!.apsolut/07-files/000-template.md
+!.apsolut/07-files/*.md
 .apsolut/08-screenshots/*
-!.apsolut/08-screenshots/000-template.md
+!.apsolut/08-screenshots/*.md
 ```
 
 Binary contents are ephemeral by default. If a specific screenshot or file matters long-term (e.g. evidence for a fire entry, a signed contract PDF), force-add it with `git add -f`.
 
 See `references/gitignore-snippet.md` for details.
 
-### Step 6 — `CLAUDE.md`
+### Step 5 — `AGENTS.md` and `CLAUDE.md`
 
-If missing, create from `references/claude-md.md`. Substitute template variables.
+`AGENTS.md` in the project root holds the pointers, so Codex and other tools find the vault too. `CLAUDE.md` only imports it.
 
-**For davinci:** the template's Pointers section lists bare→full folder names (`tasks/next/`, `decisions/`, `ops/`, `fires/`…). Replace them with davinci's folders — `01-ideas/`, `02-plan/`, `03-audits/`, `04-library/`, `05-decisions/`, `06-knowledge/`, and the binary zones `07-files/`/`08-screenshots/` — and drop the fires/ops/services/tasks pointers davinci doesn't have. Keep the binary-injection guidance: to find a binary, read the folder's `000-template.md` manifest (never bulk-load the folder or its subfolders); pull only the relevant shots. Clients are free to create any subfolders they need inside the binary zones.
+| Found | Do |
+|---|---|
+| neither file | Create `AGENTS.md` from `references/agents-md.md`, and `CLAUDE.md` in the project root containing the single line `@AGENTS.md` |
+| only a `CLAUDE.md` (root or `.claude/`) | Propose creating `AGENTS.md`, plus adding the import line to the existing file. Show both, ask first |
+| only `AGENTS.md` | Show the pointer lines it is missing, ask first. Create `CLAUDE.md` with the import line |
+| both | Show whatever is missing: the pointers in `AGENTS.md`, the import in `CLAUDE.md`. Ask first |
 
-If exists, skip. Note in the summary that user should verify it points to `.apsolut/`.
+- The import path is relative to the file: `@AGENTS.md` from the root, `@../AGENTS.md` from `.claude/CLAUDE.md`.
+- Never create a second `CLAUDE.md`. If either of the two exists, use that one.
+- Private vault in a shared repo: add "(private, may be missing from your checkout)" to the Pointers heading.
 
-### Step 7 — `README.md`
+Substitute the template variables. The template is written for **davinci** — use it as it is.
 
-If missing, create from `references/root-readme.md`. Substitute variables.
+**For bare/minimal/standard/full:** these profiles have no `_files/` folders or `summary:` lines. Replace the **Entries** list with exactly this (bare: only the first line, with "file" instead of "folder"):
+
+```
+- A new entry gets the folder's highest number plus one, archived ones included. Never reuse or renumber.
+- Every entry is `NNN-name.md`. Start from the folder's `000-template.md`.
+- Tasks are numbered across `next/`, `doing/` and `done/` together, and linked by file name only, because their folder changes.
+```
+
+Keep the other sections as they are. Replace the Pointers list with these, keeping only the folders the profile creates:
+
+```
+- Current tasks: `.apsolut/tasks/next/`
+- Decisions: `.apsolut/decisions/`
+- Docs: `.apsolut/docs/` — reference material, on demand
+- Services: `.apsolut/services/` — read before adding API calls
+- Ops: `.apsolut/ops/` — read before deploy/debug/setup, when broken, or before touching user data (slice by `kind:`)
+- Fires: `.apsolut/fires/` — read before changing areas that broke before
+- Screenshots: `.apsolut/screenshots/` — bug/UI/debug screenshots, subfolders encouraged
+- Files: `.apsolut/files/` — cold storage for PDFs, audio, exports, subfolders encouraged
+```
+
+- **bare:** point to `.apsolut/TASKS.md`, `.apsolut/DECISIONS.md` and `.apsolut/FIRES.md` instead of the folders
+- **full:** replace Ops with `guides/` (setup, how-to), `runbooks/` (when broken) and `rules/` (before touching user data)
+
+### Step 6 — `README.md`
+
+If missing, create from `references/root-readme.md`. Substitute variables. The layout section is written for davinci; for other profiles, list the folders that profile creates instead.
 
 If exists, skip.
 
-### Step 8 — Summary
+### Step 7 — Summary
 
 ```
 ## apsolut-seshat complete
 
-Profile: <bare|minimal|standard|full|davinci>
+Profile: <davinci|bare|minimal|standard|full>
+Vault: <committed | private — no history, no backup>
 
 ### Created
 - list of files/dirs
@@ -163,22 +217,35 @@ Profile: <bare|minimal|standard|full|davinci>
 ### Next steps
 - bare:     append your first task in .apsolut/TASKS.md
 - minimal+: add your first task in .apsolut/tasks/next/001-<name>.md
-- davinci:  start in .apsolut/01-ideas/001-<name>.md and let it flow
+- davinci:  (default) start in .apsolut/01-ideas/001-<name>.md and let it flow
 - Log near-misses in fires — they're tomorrow's outages (bare→full only)
 - Promote to next profile when files grow: `/apsolut-seshat <next-profile>` (bare→full track only; davinci is standalone)
 ```
 
 ## Audit mode (when `.apsolut/` already exists)
 
-Compare existing layout against the chosen profile. Report:
+If no profile was named, infer it from the existing layout — the davinci default applies to new vaults only, so never report a bare→full vault as missing davinci folders:
+- numbered folders (`01-ideas/`, `02-plan/`…) → davinci
+- `TASKS.md` at the vault root, no `tasks/` → bare
+- `inbox/`, `explore/`, `plans/`, `guides/`, `runbooks/` or `rules/` → full
+- `notes/`, `docs/`, `services/` or `ops/` → standard
+- only `tasks/`, `decisions/`, `fires/` → minimal
+
+Folder numbers may differ from the default (`03-plan/` counts as `02-plan/`). Read `AGENTS.md` and `CLAUDE.md` too: a change the project wrote down there is deliberate, so don't report it as a gap.
+
+Compare existing layout against that profile. Report:
 - Files/folders present + match profile ✓
 - Missing for this profile (offer to add)
 - Present but not in this profile (likely from a richer profile — leave them)
 - Missing `000-template.md` in any present folder (offer to add)
+- Missing pointers: no `AGENTS.md`, or a `CLAUDE.md` that doesn't import it (offer the [Step 5](#step-5--agentsmd-and-claudemd) lines)
 - Missing binary drop zones (offer to add): for bare/minimal/standard/full → `.apsolut/screenshots/` + `.apsolut/files/`; for davinci → `.apsolut/07-files/` + `.apsolut/08-screenshots/`
 - Legacy `project/artifacts/` at project root (note: convention moved binaries into `.apsolut/` — `files/` for bare→full, `07-files/` for davinci. Suggest moving contents — don't auto-move, may break tooling that points at the old path)
+- **davinci without a reports folder** (set up before it was added): offer it under the next free number, e.g. `10-reports/` if the vault already has its own `09-…/`, and set `id:` and the paths in the template to match. If any `NN-reports/` exists, it counts as present: don't renumber it or add a second one. Use that number in the `AGENTS.md` pointers too.
+- **davinci with extra numbered folders** the user added (e.g. `09-content/`): leave them, never renumber.
 - **davinci with un-numbered `screenshots/`/`files/`** (an older davinci setup): do **not** flag or "fix" these — some davinci projects deliberately added them. Treat as "present but not in profile — leave them."
-- **davinci `07-files/`/`08-screenshots/` with a bare (pre-manifest) `000-template.md`**: offer to upgrade it to the manifest format (the table + flexible subfolder support). Don't force — existing binaries and rows are untouched. Subfolders (bugs/, inspiration/, or custom) are expected.
+- **davinci in the older layout** (no `_files/`, lists of files in `000-template.md`, HTML reports next to each other): it still works. Leave it and keep following the rules in that vault's own templates. Mention the newer layout once, and convert only if the user asks: new entries first, old folders only if they want to update every link.
+- Run the check from `/apsolut-maintain` and include its result.
 
 Ask user before adding. **Never delete.**
 
@@ -188,6 +255,4 @@ Ask user before adding. **Never delete.**
 |---------------------------|---------------------------------------------------------------|--------------------|
 | `{{PROJECT_NAME}}`        | package.json / Cargo.toml / pyproject.toml / dir name         | directory name     |
 | `{{ONE_LINE_DESCRIPTION}}`| Ask user in Step 2                                            | "A new project"    |
-| `{{ONE_LINE_GOAL}}`       | Ask user in Step 2                                            | ""                 |
 | `{{TECH_STACK}}`          | Auto-detect (package.json → Next/React, Cargo → Rust, etc.)   | "Not detected"     |
-| `{{DATE}}`                | Today (YYYY-MM-DD)                                            | today              |

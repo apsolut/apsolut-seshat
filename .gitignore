@@ -12,3 +12,8 @@ Thumbs.db
 
 # No build artifacts for this repo (pure markdown + references)
 
+
+# apsolut: private vault and its pointers, not in git
+/.apsolut/
+/AGENTS.md
+/CLAUDE.md

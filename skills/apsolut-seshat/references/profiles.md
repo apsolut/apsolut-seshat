@@ -2,6 +2,42 @@
 
 Canonical layout per profile. Source of truth for what `/apsolut-seshat` creates.
 
+## davinci *(default, parallel track)*
+
+A different mental model from bare→full. The notebook/sketchbook profile, used unless another is named — for work where thought flows from raw capture into structured plans and decisions. Standalone, not on the promotion path.
+
+```
+.apsolut/
+├── 01-ideas/000-template.md        # raw capture + structured exploration (combined thinking + options)
+├── 02-plan/000-template.md         # committed plans, broken into steps
+├── 03-audits/000-template.md       # long-term memory reviews, synthesis, rescans after changes
+├── 04-library/000-template.md      # markdown reading-room — excerpts, transcripts, snippets
+├── 05-decisions/000-template.md    # locked-in decisions and rationale
+├── 06-knowledge/000-template.md    # reference: concepts, glossary, learned material
+├── 07-files/000-template.md        # PDFs, audio, exports, scripts
+├── 08-screenshots/000-template.md  # images
+└── 09-reports/000-template.md      # dated measurements, cited by plans and decisions
+```
+
+Differences from the bare→full track:
+- **One rule for every entry** — `NNN-name.md` holds what matters, and everything else is in `_files/NNN-name/` in the same folder. The name tells you where the files are, and a PDF or a 100 KB report gets a short description an AI can read instead. Example: `09-reports/004-pricing.md` and `09-reports/_files/004-pricing/report.html`
+- **`summary:` and `status:` in every entry** — find things by searching summaries, and never rely on something marked `outdated` or `superseded`
+- **No fires/** — davinci is for creative/research work, not operations
+- **Numbered folder prefixes** force a reading order: ideas → plan → audits (for memory reviews)
+- **`04-library/` is markdown only** — excerpts, transcripts, snippets you paste in
+- **Binaries are in numbered folders, not the shared un-numbered zones** — `07-files/` and `08-screenshots/`, so the vault stays an all-numbered notebook. In a committed vault git keeps the `.md` descriptions and ignores the files. Quick screenshots go in `08-screenshots/_files/000-unsorted/` without an entry. Automated test screenshots stay out of the vault
+- **`09-reports/`** are records: corrected visibly, never rewritten or pruned. Vaults that already use 09 for something else can give it the next free number
+- **File naming inside folders is the same** `001-kebab-case.md` convention as other profiles
+
+Flow:
+```
+01-ideas ──commit──> 02-plan
+               └─lock──> 05-decisions
+03-audits (reviews & synthesis after changes) feed into 05-decisions + 06-knowledge
+04-library + 06-knowledge + 07-files + 08-screenshots are referenced from anywhere
+09-reports (dated measurements) are cited by 02-plan + 05-decisions
+```
+
 ## bare
 
 For weekend projects, < 10 entries total. No folders.
@@ -33,9 +69,9 @@ Folders, but only the essentials. Three high-frequency loops.
 └── files/.gitkeep
 ```
 
-## standard *(default)*
+## standard
 
-Most active projects. Adds capture pipeline + reference + ops.
+Active projects that need ops, services and fires. Adds capture pipeline + reference + ops.
 
 ```
 .apsolut/
@@ -84,37 +120,39 @@ For team projects with planning ceremonies and ongoing ops. Splits the merged fo
 └── files/.gitkeep
 ```
 
-## davinci *(alternate track)*
+## Template map
 
-A different mental model from bare→full. The notebook/sketchbook profile — for solo creative or research work where thought flows from raw capture into structured plans and decisions. Standalone, not on the promotion path.
+Which template in `references/templates/` each vault entry is created from, and the frontmatter to set in the copy. `davinci/` and `bare/` mirror the finished vault, so those two are copied as they are. The other profiles build from `shared/`: each folder row becomes `<folder>/000-template.md`. For `shared/` templates, always set `id:` to `<folder>/000`. `scripts/check.sh` reads this table.
 
-```
-.apsolut/
-├── 01-ideas/000-template.md        # raw capture + structured exploration (combined thinking + options)
-├── 02-plan/000-template.md         # committed plans, broken into steps
-├── 03-audits/000-template.md       # long-term memory reviews, synthesis, rescans after changes
-├── 04-library/000-template.md      # markdown reading-room — excerpts, transcripts, snippets
-├── 05-decisions/000-template.md    # locked-in decisions and rationale
-├── 06-knowledge/000-template.md    # reference: concepts, glossary, learned material
-├── 07-files/000-template.md        # cold binaries: PDFs, audio, exports — 000-template.md is a manifest; subfolders on demand
-└── 08-screenshots/000-template.md  # hot images — manifest + intent subfolders: inspiration/ (keep), bugs/ (ephemeral)
-```
-
-Differences from the bare→full track:
-- **No fires/** — davinci is for creative/research work, not operations
-- **Numbered folder prefixes** force a reading order: ideas → plan → audits (for memory reviews)
-- **`04-library/` is markdown only** — excerpts, transcripts, snippets you paste in
-- **Binaries live in numbered folders, not the shared un-numbered zones** — `07-files/` (PDFs, audio, exports) and `08-screenshots/` (images), linked from `04-library/` or anywhere. This is a deliberate divergence: bare→full use un-numbered `screenshots/`+`files/`, but davinci keeps everything numbered so the vault stays an all-numbered notebook. `07-files/`/`08-screenshots/` contents are gitignored (the `000-template.md` stays tracked)
-- **Each binary folder's `000-template.md` is a manifest** — a markdown table (one row per kept binary) that acts as the injection map: Claude reads the table to locate a file, then opens only that one instead of scanning the folder. `08-screenshots/` and `07-files/` fully support arbitrary subfolders (e.g. `bugs/`, `inspiration/`, `playwright/`, `debug/`, `pdfs/`, `client-foo/`, or anything the team invents). Subfolders are created on demand. Automated/Playwright/test screenshots stay out of the vault entirely (put them in the project's test-artifacts dir).
-- **File naming inside folders is the same** `001-kebab-case.md` convention as other profiles
-
-Flow:
-```
-01-ideas ──commit──> 02-plan
-               └─lock──> 05-decisions
-03-audits (reviews & synthesis after changes) feed into 05-decisions + 06-knowledge
-04-library + 06-knowledge + 07-files + 08-screenshots are referenced from anywhere
-```
+| Entry            | Template                                 | Profiles                | Also set in the copy                             |
+|------------------|------------------------------------------|-------------------------|--------------------------------------------------|
+| `01-ideas`       | `davinci/01-ideas/000-template.md`       | davinci                 |                                                  |
+| `02-plan`        | `davinci/02-plan/000-template.md`        | davinci                 |                                                  |
+| `03-audits`      | `davinci/03-audits/000-template.md`      | davinci                 |                                                  |
+| `04-library`     | `davinci/04-library/000-template.md`     | davinci                 |                                                  |
+| `05-decisions`   | `davinci/05-decisions/000-template.md`   | davinci                 |                                                  |
+| `06-knowledge`   | `davinci/06-knowledge/000-template.md`   | davinci                 |                                                  |
+| `07-files`       | `davinci/07-files/000-template.md`       | davinci                 |                                                  |
+| `08-screenshots` | `davinci/08-screenshots/000-template.md` | davinci                 |                                                  |
+| `09-reports`     | `davinci/09-reports/000-template.md`     | davinci                 |                                                  |
+| `TASKS.md`       | `bare/TASKS.md`                          | bare                    |                                                  |
+| `DECISIONS.md`   | `bare/DECISIONS.md`                      | bare                    |                                                  |
+| `FIRES.md`       | `bare/FIRES.md`                          | bare                    |                                                  |
+| `tasks/next`     | `shared/tasks.md`                        | minimal, standard, full |                                                  |
+| `tasks/doing`    | `shared/tasks.md`                        | minimal, standard, full |                                                  |
+| `tasks/done`     | `shared/tasks.md`                        | minimal, standard, full |                                                  |
+| `decisions`      | `shared/decisions.md`                    | minimal, standard, full |                                                  |
+| `fires`          | `shared/fires.md`                        | minimal, standard, full |                                                  |
+| `notes`          | `shared/notes.md`                        | standard                |                                                  |
+| `docs`           | `shared/docs.md`                         | standard, full          |                                                  |
+| `services`       | `shared/services.md`                     | standard, full          |                                                  |
+| `ops`            | `shared/ops.md`                          | standard                |                                                  |
+| `inbox`          | `shared/notes.md`                        | full                    | `stage: raw`                                     |
+| `explore`        | `shared/notes.md`                        | full                    | `stage: exploring`                               |
+| `plans`          | `shared/notes.md`                        | full                    | `stage: planned`, `type: plan`, `status: active` |
+| `guides`         | `shared/ops.md`                          | full                    | `kind: howto`                                    |
+| `runbooks`       | `shared/ops.md`                          | full                    | `kind: recovery`                                 |
+| `rules`          | `shared/ops.md`                          | full                    | `kind: constraint`                               |
 
 ## All profiles also create
 
@@ -122,16 +160,17 @@ Flow:
 project/
 ├── .apsolut/       (see above — binary drop zones vary by track, see below)
 ├── README.md       (if missing)
-├── CLAUDE.md       (if missing)
-└── .gitignore      (created or appended)
+├── AGENTS.md       (pointers to the vault; if missing)
+├── CLAUDE.md       (one line: @AGENTS.md; if missing)
+└── .gitignore      (created or appended; a private vault is ignored as a whole)
 ```
 
 Every profile gets binary drop zones inside the otherwise markdown-only `.apsolut/` vault — but **where** depends on the track:
 
 - **bare→full** use two un-numbered folders: `.apsolut/screenshots/` (hot path — bug/UI/debug screenshots) and `.apsolut/files/` (cold storage — PDFs, audio, exports, etc.). **Subfolders are fully encouraged** in both (e.g. screenshots/bugs/, screenshots/playwright/, files/pdfs/, files/client-foo/). User adds them on demand.
-- **davinci** keeps it numbered instead: `.apsolut/08-screenshots/` (hot) and `.apsolut/07-files/` (cold) — same roles, numbered to fit the notebook layout. **Subfolders are fully supported** (bugs/, inspiration/, playwright/, debug/, client-specific, etc.).
+- **davinci** keeps it numbered: `.apsolut/08-screenshots/` (hot) and `.apsolut/07-files/` (cold), with the files in `_files/<entry>/`.
 
-In both cases the folders are tracked in git, contents are gitignored, and you `git add -f` the keepers. **No top-level `artifacts/` is created** — that older convention was folded into the cold-storage folder.
+In a committed vault the folders are tracked in git, contents are gitignored, and you `git add -f` the keepers. In a private vault none of it is in git. **No top-level `artifacts/` is created** — that older convention was folded into the cold-storage folder.
 
 ## Promotion path
 
@@ -145,4 +184,4 @@ davinci ──standalone, not on the bare→full path──
 
 Splitting is mechanical: grep entries by frontmatter, write each slice into a new folder file.
 
-davinci is a parallel track. Pick it for solo creative/research work; pick bare→full for projects that need ops and fires. Both tracks support binaries — bare→full via un-numbered `screenshots/`+`files/`, davinci via numbered `07-files/`+`08-screenshots/`.
+davinci is a parallel track. It's the default; pick bare→full for projects that need ops and fires. Both tracks support binaries — bare→full via un-numbered `screenshots/`+`files/`, davinci via numbered `07-files/`+`08-screenshots/`.
