@@ -1,4 +1,4 @@
-<!-- seshat-vault: bare -->
+<!-- apsolut-seshat: bare -->
 # Project vault
 
 Ideas, plans, decisions and what we learned. Rules:

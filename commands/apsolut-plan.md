@@ -3,7 +3,7 @@
 Find the most recent active plan, cross-reference its tasks, report progress.
 Do NOT read every file. Search frontmatter first, open one plan file.
 
-`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `seshat-vault`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
+`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `<!-- apsolut-seshat:`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
 
 ## Pass 1: Detect layout (glob only)
 

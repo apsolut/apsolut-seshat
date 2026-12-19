@@ -13,7 +13,7 @@ const isVault = (d) => {
 }
 const tagged = (d) => {
   const f = path.join(d, 'README.md')
-  return fs.existsSync(f) && /^\uFEFF?<!-- seshat-vault:/.test(fs.readFileSync(f, 'utf8'))
+  return fs.existsSync(f) && /^\uFEFF?<!-- apsolut-seshat:/.test(fs.readFileSync(f, 'utf8'))
 }
 const findVault = () => {
   const dots = fs.readdirSync('.', { withFileTypes: true }).filter((e) => e.isDirectory() && /^\.[^.]/.test(e.name))

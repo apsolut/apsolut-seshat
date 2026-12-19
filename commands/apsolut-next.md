@@ -3,7 +3,7 @@
 Pick the next task from the vault, set up the branch, do the work, move it through the lifecycle.
 Do NOT preload the vault. One task file is the entire briefing.
 
-`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `seshat-vault`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
+`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `<!-- apsolut-seshat:`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
 
 ## Pass 1: Detect layout (glob only, no file reading)
 

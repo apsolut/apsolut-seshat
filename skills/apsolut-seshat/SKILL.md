@@ -35,7 +35,7 @@ Execute steps in order. Read templates from `references/` in this skill director
 ### Step 1 — Detect state
 
 Check at project root:
-- `.apsolut/` directory, **or a vault under another name**: the folder `AGENTS.md` points to, a dot folder whose `README.md` starts with `<!-- seshat-vault:`, or (older vaults) one that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. If there is one, that is the vault: use audit mode, never create a second one
+- `.apsolut/` directory, **or a vault under another name**: the folder `AGENTS.md` points to, a dot folder whose `README.md` starts with `<!-- apsolut-seshat:`, or (older vaults) one that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. If there is one, that is the vault: use audit mode, never create a second one
 - `.claude/` directory
 - `README.md`, `.gitignore`
 - `AGENTS.md`, `CLAUDE.md` **and** `.claude/CLAUDE.md`
@@ -246,7 +246,7 @@ Compare existing layout against that profile. Report:
 - Missing for this profile (offer to add)
 - Present but not in this profile (likely from a richer profile — leave them)
 - Missing `000-template.md` in any present folder (offer to add)
-- Missing `README.md` with the `seshat-vault` line (offer to add; if there is a README of their own, offer to put only that line at the top)
+- Missing `README.md` with the `<!-- apsolut-seshat: ... -->` line (offer to add; if there is a README of their own, offer to put only that line at the top)
 - Missing pointers: no `AGENTS.md`, or a `CLAUDE.md` that doesn't import it (offer the [Step 5](#step-5--agentsmd-and-claudemd) lines)
 - Missing binary drop zones (offer to add): for bare/minimal/standard/full → `.apsolut/screenshots/` + `.apsolut/files/`; for davinci → `.apsolut/07-files/` + `.apsolut/08-screenshots/`
 - Legacy `project/artifacts/` at project root (note: convention moved binaries into `.apsolut/` — `files/` for bare→full, `07-files/` for davinci. Suggest moving contents — don't auto-move, may break tooling that points at the old path)

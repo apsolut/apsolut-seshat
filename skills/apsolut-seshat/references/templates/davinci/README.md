@@ -1,4 +1,4 @@
-<!-- seshat-vault: davinci -->
+<!-- apsolut-seshat: davinci -->
 # Project vault
 
 Ideas, plans, decisions and what we learned. Rules:
