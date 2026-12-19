@@ -4,9 +4,33 @@ A markdown folder in your project for ideas, plans, decisions and what you learn
 
 Named after Seshat, the Egyptian goddess of records, measurement and architecture.
 
-## Get started
+## All you need
 
-In Claude Code:
+Say this to your AI:
+
+```
+Setup this https://github.com/apsolut/apsolut-seshat/ into my project
+```
+
+<!-- For the AI: clone this repo to a temporary folder outside the project, then follow skills/apsolut-seshat/SKILL.md from there. Don't copy this repo into the project. -->
+
+## Why
+
+Your notes should outlive your tools. You will change editors, AIs and operating systems, and plain numbered files work in all of them.
+
+**The larger number is the latest. Full stop.**
+
+```
+001-first-idea.md
+002-better-idea.md
+...
+100-new-direction.md
+101-what-we-do-now.md      ← latest
+```
+
+## Get started with the plugin
+
+In Claude Code, the plugin adds the [commands](#commands) for daily use and keeps them up to date:
 
 ```bash
 /plugin marketplace add apsolut/apsolut-seshat
@@ -60,7 +84,7 @@ You and Claude read the short `.md`. The big files stay out of the way until som
 ```
 
 - Know the entry's name and you know where its files are.
-- The highest number is the latest. Numbers are never reused.
+- Numbers are never reused, so the order always holds.
 - Every entry has a one-line `summary:` and a `status:`, so the vault can be searched without opening everything.
 
 The one exception: quick screenshots can go in `08-screenshots/_files/000-unsorted/` without an entry.
@@ -86,6 +110,8 @@ Setup asks which one you want.
 In a public repo, private is the safer choice.
 
 ## Commands
+
+These come with the Claude Code plugin. Without it, the vault and its rules in `AGENTS.md` work the same, and you ask your AI in your own words.
 
 | Command | What it does |
 |---------|--------------|
