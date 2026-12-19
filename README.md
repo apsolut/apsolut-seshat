@@ -12,7 +12,9 @@ Say this to your AI:
 Setup this https://github.com/apsolut/apsolut-seshat/ into my project
 ```
 
-<!-- For the AI: clone this repo to a temporary folder outside the project, then follow skills/apsolut-seshat/SKILL.md from there. Don't copy this repo into the project. -->
+It asks what to call the folder and whether to keep it private, then sets it up.
+
+*For the AI: clone this repo to a temporary folder outside the project and follow [SKILL.md](skills/apsolut-seshat/SKILL.md) from there. Don't copy this repo into the project.*
 
 ## Why
 
