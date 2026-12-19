@@ -5,7 +5,7 @@ Do NOT read every file into context.
 
 If `$ARGUMENTS` describes a change of direction ("we now sell to small shops"), go to **Change of direction**. Otherwise start at Pass 1.
 
-`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise it's the dot folder in the project root that holds `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`.
+`.apsolut/` below means this project's vault folder, which can have another name. Use the one `AGENTS.md` points to. Otherwise search `.*/README.md` in the project root for `seshat-vault`. Vaults without that README hold `NN-plan/`, `tasks/next/`, or `TASKS.md` with `DECISIONS.md`. More than one candidate: ask.
 
 Projects can change their layout and naming. If `AGENTS.md` or a folder's `000-template.md` describes a different rule, that one counts.
 

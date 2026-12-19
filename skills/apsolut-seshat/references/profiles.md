@@ -8,6 +8,7 @@ A different mental model from bare→full. The notebook/sketchbook profile, used
 
 ```
 .apsolut/
+├── README.md
 ├── 01-ideas/000-template.md        # raw capture + structured exploration (combined thinking + options)
 ├── 02-plan/000-template.md         # committed plans, broken into steps
 ├── 03-audits/000-template.md       # long-term memory reviews, synthesis, rescans after changes
@@ -44,6 +45,7 @@ For weekend projects, < 10 entries total. No folders.
 
 ```
 .apsolut/
+├── README.md
 ├── TASKS.md
 ├── DECISIONS.md
 ├── FIRES.md
@@ -59,6 +61,7 @@ Folders, but only the essentials. Three high-frequency loops.
 
 ```
 .apsolut/
+├── README.md
 ├── tasks/
 │   ├── next/000-template.md
 │   ├── doing/000-template.md
@@ -75,6 +78,7 @@ Active projects that need ops, services and fires. Adds capture pipeline + refer
 
 ```
 .apsolut/
+├── README.md
 ├── notes/000-template.md       # capture pipeline (slice by `stage:` frontmatter)
 ├── tasks/
 │   ├── next/000-template.md
@@ -95,6 +99,7 @@ For team projects with planning ceremonies and ongoing ops. Splits the merged fo
 
 ```
 .apsolut/
+├── README.md
 ├── inbox/
 │   ├── 000-template.md
 │   ├── bookmarks/.gitkeep
@@ -122,10 +127,13 @@ For team projects with planning ceremonies and ongoing ops. Splits the merged fo
 
 ## Template map
 
-Which template in `references/templates/` each vault entry is created from, and the frontmatter to set in the copy. `davinci/` and `bare/` mirror the finished vault, so those two are copied as they are. The other profiles build from `shared/`: each folder row becomes `<folder>/000-template.md`. For `shared/` templates, always set `id:` to `<folder>/000`. `scripts/check.sh` reads this table.
+Which template in `references/templates/` each vault entry is created from, and the frontmatter to set in the copy. `davinci/` and `bare/` mirror the finished vault, so those two are copied as they are. The other profiles build from `shared/`: each folder row becomes `<folder>/000-template.md`. For `shared/` templates, always set `id:` to `<folder>/000`. `README.md` is copied as it is: its first line, `<!-- seshat-vault: ... -->`, is how the vault is found under any name, so keep it there. `scripts/check.sh` reads this table.
 
 | Entry            | Template                                 | Profiles                | Also set in the copy                             |
 |------------------|------------------------------------------|-------------------------|--------------------------------------------------|
+| `README.md`      | `davinci/README.md`                      | davinci                 |                                                  |
+| `README.md`      | `bare/README.md`                         | bare                    |                                                  |
+| `README.md`      | `shared/README.md`                       | minimal, standard, full | the profile name in the first line               |
 | `01-ideas`       | `davinci/01-ideas/000-template.md`       | davinci                 |                                                  |
 | `02-plan`        | `davinci/02-plan/000-template.md`        | davinci                 |                                                  |
 | `03-audits`      | `davinci/03-audits/000-template.md`      | davinci                 |                                                  |

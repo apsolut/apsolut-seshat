@@ -12,6 +12,7 @@ Solo research into generative sound art. All numbered, no fires. Every entry is 
 
 ```
 .apsolut/
+├── README.md                                 # the rules in short
 ├── 01-ideas/
 │   └── 001-what-if-rain-data-drove-synths.md
 ├── 02-plan/

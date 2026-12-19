@@ -103,6 +103,12 @@ try {
   put('named/.second/tasks/next/001-a.md')
   assert.equal(bare().status, 2)
   assert.match(bare().stderr, /\.mealdrop, \.second/)
+  // 6. the README tag settles it, whatever else is there
+  put('named/.mealdrop/README.md', {}, '')
+  fs.writeFileSync(path.join(N, '.mealdrop/README.md'), fs.readFileSync(path.join(repo, 'skills/apsolut-seshat/references/templates/davinci/README.md')))
+  for (let i = 0; i < 40; i++) put(`named/.tool-${i}/tasks/next/001-a.md`)
+  assert.match(bare().stdout, /1 entries in .*\/\.mealdrop\n/)
+  for (const t of ['davinci', 'bare', 'shared']) assert.match(fs.readFileSync(path.join(repo, `skills/apsolut-seshat/references/templates/${t}/README.md`), 'utf8'), /^<!-- seshat-vault: /)
   console.log('OK: vault-check reports every rule, and nothing on a correct vault')
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

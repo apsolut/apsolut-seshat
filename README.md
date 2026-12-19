@@ -5,7 +5,7 @@ Named for the Egyptian goddess of records, measurement, and architecture.
 
 Works on weekend projects, scales to teams.
 
-> **Name it after yourself.** `.apsolut` is only the default. If `.yourcompany`, `.yourname` or `.yourproject` is easier to remember, say so at setup, or ask Claude to rename the vault later. The commands find it under any name. This README writes `.apsolut` throughout.
+> **Name it after yourself.** `.apsolut` is only the default. If `.yourcompany`, `.yourname` or `.yourproject` is easier to remember, say so at setup, or ask Claude to rename the vault later. A short `README.md` inside the vault marks it, so it's found under any name. This README writes `.apsolut` throughout.
 
 > Standalone — works on its own. Optional pairing: [apsolut-cortex](https://github.com/apsolut/apsolut-cortex) for Claude's cross-project memory. [apsolut-agents](https://github.com/apsolut/apsolut-agents) does the work; Seshat holds the notes.
 

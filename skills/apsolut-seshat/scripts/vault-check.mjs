@@ -11,9 +11,16 @@ const isVault = (d) => {
   const has = (f) => fs.existsSync(path.join(d, f))
   return has('tasks/next') || (has('TASKS.md') && has('DECISIONS.md')) || fs.readdirSync(d).some((f) => /^\d{2}-(ideas|plan)$/.test(f))
 }
+const tagged = (d) => {
+  const f = path.join(d, 'README.md')
+  return fs.existsSync(f) && /^\uFEFF?<!-- seshat-vault:/.test(fs.readFileSync(f, 'utf8'))
+}
 const findVault = () => {
-  if (fs.existsSync('.apsolut')) return '.apsolut'
-  const found = fs.readdirSync('.', { withFileTypes: true }).filter((e) => e.isDirectory() && /^\.[^.]/.test(e.name) && isVault(e.name))
+  const dots = fs.readdirSync('.', { withFileTypes: true }).filter((e) => e.isDirectory() && /^\.[^.]/.test(e.name))
+  let found = dots.filter((e) => tagged(e.name))
+  // vaults from before the README: the default name, then anything that looks like one
+  if (!found.length && fs.existsSync('.apsolut')) return '.apsolut'
+  if (!found.length) found = dots.filter((e) => isVault(e.name))
   if (found.length > 1) {
     console.error(`More than one possible vault, name one: ${found.map((e) => e.name).join(', ')}`)
     process.exit(2)
@@ -48,7 +55,7 @@ const others = [] // numbered files that are not .md
     }
     const base = e.name.replace(/\.(md|html)$/i, '')
     known.set(base, [...(known.get(base) ?? []), p])
-    if (e.name.startsWith('000-') || raw(rel(p))) continue
+    if (e.name.startsWith('000-') || rel(p) === 'README.md' || raw(rel(p))) continue
     if (!/\.md$/i.test(e.name)) {
       others.push(rel(p))
       continue
