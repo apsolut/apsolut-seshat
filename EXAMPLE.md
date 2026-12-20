@@ -61,7 +61,7 @@ from: "[[01-ideas/001-what-if-rain-data-drove-synths]]"
 - one hour of rain plays back as 60 seconds of MIDI
 ```
 
-`/apsolut-next` picks up the first unchecked step. `/apsolut-plan` shows how far along the plan is.
+`/apsolut-seshat:next` picks up the first unchecked step. `/apsolut-seshat:plan` shows how far along the plan is.
 
 **3. A decision gets locked**: `05-decisions/001-supercollider-over-max.md` records why Max lost, and cites the numbers in `09-reports/001-midi-latency.md`. Claude then suggests pruning what that made obsolete, and you confirm.
 

@@ -29,8 +29,14 @@ Nothing else is needed: rules for subfolders do nothing under a fully ignored fo
 # apsolut (davinci): keep the descriptions, ignore the binaries
 .apsolut/07-files/*
 !.apsolut/07-files/*.md
+!.apsolut/07-files/_files/
+.apsolut/07-files/_files/*
+!.apsolut/07-files/_files/.gitkeep
 .apsolut/08-screenshots/*
 !.apsolut/08-screenshots/*.md
+!.apsolut/08-screenshots/_files/
+.apsolut/08-screenshots/_files/*
+!.apsolut/08-screenshots/_files/.gitkeep
 ```
 
 ### What to keep in git vs ignore

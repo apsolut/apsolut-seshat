@@ -110,6 +110,11 @@ try {
   for (let i = 0; i < 40; i++) put(`named/.tool-${i}/tasks/next/001-a.md`)
   assert.match(bare().stdout, /1 entries in .*\/\.mealdrop\n/)
   for (const t of ['davinci', 'bare', 'shared']) assert.match(fs.readFileSync(path.join(repo, `skills/apsolut-seshat/references/templates/${t}/README.md`), 'utf8'), /^<!-- apsolut-seshat: /)
+  // 7. a vault straight from the templates is clean
+  fs.cpSync(path.join(repo, 'skills/apsolut-seshat/references/templates/davinci'), path.join(root, 'fresh/.apsolut'), { recursive: true })
+  assert.ok(fs.existsSync(path.join(root, 'fresh/.apsolut/02-plan/_files/.gitkeep')))
+  const fresh = spawnSync(process.execPath, [check, path.join(root, 'fresh/.apsolut')], { encoding: 'utf8' })
+  assert.match(fresh.stdout, /Problems: 0/)
   console.log('OK: vault-check reports every rule, and nothing on a correct vault')
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

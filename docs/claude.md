@@ -19,9 +19,7 @@ Setup writes these sections:
 
 - **Pointers:** what is in which folder
 - **Commands:** how to run, test and build the project
-- **Entries:** naming, numbers and `_files/`
-- **Keeping it true:** what to trust, and when to update or mark a note
-- **Changing the vault:** what Claude may change, and what it must ask about
+- **Rules for the notes:** the five rules, and where files go
 
 Keep it under about 60 lines, because it's loaded every session. Architecture, API docs and guides go in `06-knowledge/`, reasons go in `05-decisions/`, and code style goes in your linter. The template is [agents-md.md](../skills/apsolut-seshat/references/agents-md.md).
 
@@ -31,4 +29,4 @@ Keep it under about 60 lines, because it's loaded every session. Architecture, A
 
 ## The check
 
-`/apsolut-maintain` runs a small script that only reads. It needs Node; without it Claude does the same checks by searching. A script can't notice a reason that quietly stopped being true. That's what `03-audits/` is for.
+`/apsolut-seshat:maintain` runs a small script that only reads. It needs Node; without it Claude does the same checks by searching. A script can't notice a reason that quietly stopped being true. That's what `03-audits/` is for.

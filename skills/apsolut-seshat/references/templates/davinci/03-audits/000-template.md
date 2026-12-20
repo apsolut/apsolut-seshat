@@ -17,7 +17,7 @@ tags:
 
 ## what is no longer true
 
-[Run `/apsolut-maintain` first: its check finds broken links, missing files and old notes. Then look for what a script can't see: reasons that no longer hold, descriptions that don't match the code.]
+[Clean up the vault first: that finds broken links, missing files and old notes. Then look for what a script can't see: reasons that no longer hold, descriptions that don't match the code.]
 
 - [ ] [[05-decisions/]] still holds?
 - [ ] [[06-knowledge/]] still matches the code?
