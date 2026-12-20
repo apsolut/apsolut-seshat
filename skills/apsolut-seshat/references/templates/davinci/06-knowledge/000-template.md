@@ -2,6 +2,7 @@
 id: 06-knowledge/000
 date:
 summary:                     # one line, so nobody has to open the file to know what it is
+read-when:                   # optional: the work this matters for, e.g. changing prices or checkout
 status: active               # active | outdated
 last-checked:                # when someone last confirmed this is still true
 replaced-by:                 # fill in when outdated

@@ -89,6 +89,7 @@ const add = (group, title, line) => (group[title] ??= new Set()).add(line)
 for (const dir of extras) {
   if (/(^|\/)archive\//.test(rel(dir) + '/')) continue
   for (const e of list(dir)) {
+    if (e.name === '.gitkeep') continue
     const p = path.join(dir, e.name)
     if (e.name === '000-unsorted') {
       for (const u of list(p)) {

@@ -55,7 +55,7 @@ One decision can make many entries wrong. Find them all at once:
 1. **Write the new decision** in `05-decisions/` (other profiles: `decisions/`): what changed, why, and why the old way stopped making sense. Show it to the user first.
 2. **Mark the old one** `status: superseded` with `replaced-by:` pointing to the new one.
 3. **Find what was built on it.** Search for links to the old decision and for its main words, in the vault, `AGENTS.md`, `CLAUDE.md` and `README.md`.
-4. **Show one list**, active plans first, because `/apsolut-seshat:apsolut-next` would keep building the old direction. Suggest for each: keep, update, mark outdated, archive.
+4. **Show one list**, active plans first, because `/apsolut-seshat:next` would keep building the old direction. Suggest for each: keep, update, mark outdated, archive.
 5. **Apply what the user approves**, then run the check.
 
 Leave reports alone: they were true on their date.

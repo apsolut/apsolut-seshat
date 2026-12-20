@@ -8,7 +8,7 @@
 
 - Plans: `.apsolut/02-plan/`. Current work is the plan with `status: active`, and the next task is its first unchecked box
 - Decisions: `.apsolut/05-decisions/`. Read before changing something that was decided
-- Knowledge: `.apsolut/06-knowledge/`
+- Knowledge: `.apsolut/06-knowledge/`. Here and in decisions, search the `summary:` and `read-when:` lines, and open only what fits the work
 - Library: `.apsolut/04-library/`, source material others wrote
 - Reports: `.apsolut/09-reports/`, dated measurements
 - Audits: `.apsolut/03-audits/`, reviews after a batch of changes
@@ -21,25 +21,14 @@
 # Add the dev/test/build commands relevant to this project
 ```
 
-## Entries
+## Rules for the notes
 
-- Every entry is `NNN-name.md`. Everything else it needs is in `_files/NNN-name/` in the same folder, with exactly the same name. Only quick screenshots in `08-screenshots/_files/000-unsorted/` need no entry.
-- To find something, search the `summary:` lines. Open `_files/` only when an entry points there, and never load it whole.
-- A new entry gets the folder's highest number plus one, archived ones included. Never reuse or renumber. Start from the folder's `000-template.md`, and always fill in `summary:` and `status:`.
-- Moving, renaming or archiving an entry means moving its `.md` and its `_files/` folder together, and updating links to it.
+1. The highest number is the latest. A new entry gets the next number, counting folders and archived entries too.
+2. One entry is one short `NNN-name.md` with a `summary:` and a `status:`, made from `000-template.md`. Read it first, and open its other files only when needed.
+3. Before work with more than one step, write a plan in `02-plan/`. Check steps off as you finish them.
+4. No longer true? Mark it `outdated` or `superseded`, link the new one in `replaced-by:`, and list what else was built on it. If a note disagrees with the code, the code wins.
+5. Ask before deleting, moving or renaming notes, or putting private ones in git. Asked to clean up? List what you found and wait for a yes. Archive only when asked: move the entry and its files to `archive/<folder>/`.
 
-## Keeping it true
+An entry's other files go in `_files/NNN-name/`, next to the `.md`.
 
-- Trust order: code, then decisions, then knowledge, then ideas. If a note disagrees with the code, say so and suggest a fix.
-- Don't rely on an entry marked `outdated` or `superseded`. Follow its `replaced-by:`. Ignore `.apsolut/archive/` unless asked.
-- Before calling work done, update the entries it made wrong, or mark them `outdated`.
-- Write each fact once and link to it. Don't copy what the code already says; name the file instead.
-- When direction changes: write the new decision, mark the old one `superseded` with `replaced-by:`, then list every entry built on it and ask what to do with each.
-- When asked to clean up: list broken links, numbers used twice, notes about code that's gone, and finished or outdated entries. Change nothing before the user agrees.
-- Reports are never rewritten or pruned. Add a dated correction.
-
-## Changing the vault
-
-This layout is a starting point. Suggest a better way when you see one. Once the user agrees, write it down here and in the folder's `000-template.md`. This file wins over the Seshat defaults.
-
-Always ask before deleting anything or putting private notes in git. Prefer moving to `.apsolut/archive/<folder>/`. Suggest deleting only if git has the current content: `git ls-files --error-unmatch -- <file>` succeeds **and** `git status --porcelain -- <file>` prints nothing. Otherwise say that it can't be recovered.
+These rules can change. Suggest a better way when you see one, and once the user agrees, write it here.

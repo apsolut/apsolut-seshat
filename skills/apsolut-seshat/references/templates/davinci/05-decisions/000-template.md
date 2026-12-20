@@ -2,6 +2,7 @@
 id: 05-decisions/000
 date:
 summary:                     # one line, so nobody has to open the file to know what it is
+read-when:                   # optional: the work this matters for, e.g. changing prices or checkout
 status: locked               # locked | revisit | superseded
 supersedes:                  # "[[05-decisions/001-old-choice]]"
 replaced-by:                 # fill in when this one is superseded
@@ -35,5 +36,5 @@ tags:
 - [[02-plan/]]
 
 <!--
-Write the why, not just the what. If this replaces an older decision, say what was tried and why it stopped making sense, or someone will suggest it again in six months. Then mark the old one superseded and follow "When direction changes" in AGENTS.md.
+Write the why, not just the what. If this replaces an older decision, say what was tried and why it stopped making sense, or someone will suggest it again in six months. Then mark the old one superseded and list what was built on it.
 -->

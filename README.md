@@ -61,11 +61,11 @@ Then run `/reload-plugins`, or restart Claude Code. If a command is unknown, the
 | Command | What it does |
 |---------|--------------|
 | `/apsolut-seshat` | Set up a vault, or check an existing one |
-| `/apsolut-seshat:apsolut-plan` | Show the active plan and what's next |
-| `/apsolut-seshat:apsolut-next` | Do the next task and check it off |
-| `/apsolut-seshat:apsolut-maintain` | Check and clean up, or handle a change of direction |
+| `/apsolut-seshat:plan` | Show the active plan and what's next |
+| `/apsolut-seshat:next` | Do the next task and check it off |
+| `/apsolut-seshat:maintain` | Check and clean up, or handle a change of direction |
 
-Use the full names; `/apsolut-plan` alone doesn't work. Typing `/apsolut` shows them all.
+Use the full names; `/plan` alone is something else. Typing `/apsolut` shows them all.
 
 </details>
 
@@ -94,36 +94,40 @@ Work flows from `01-ideas` to `02-plan`. What you settle on the way goes to `05-
 
 ## Where files go
 
-You and your AI read the short `.md`. The big files stay out of the way until someone needs them.
+Every folder looks the same: markdown in the folder itself, everything else in `_files/`. You and your AI read the short `.md`. The big files stay out of the way until someone needs them.
 
 **Every entry is `NNN-name.md`, and everything else it needs is in `_files/NNN-name/`.**
 
 ```
-09-reports/
+02-plan/
 ├── _files/
-│   └── 004-pricing/
-│       ├── report.html
-│       └── data.json
-├── 003-page-speed.md
-└── 004-pricing.md      # the answer, key numbers, source, link to the report
+│   └── 002-new-pricing/        # research, data, drafts for plan 002
+│       ├── competitors.html
+│       └── numbers.json
+├── 000-template.md
+├── 001-launch.md
+└── 002-new-pricing.md          # the latest: goal, steps, "done when"
 ```
 
+- Setup creates an empty `_files/` in every folder, so you see the structure right away.
 - Know the entry's name and you know where its files are.
-- Numbers are never reused, so the order always holds.
-- Every entry has a one-line `summary:` and a `status:`, so the vault can be searched without opening everything.
+- Already have folders like `004-old-name/`? Leave them. Add a short `004-old-name.md` that says what's inside.
 
 The one exception: quick screenshots can go in `08-screenshots/_files/000-unsorted/` without an entry.
 
-## Keeping it true
+## The five rules
 
-Old notes are harmless. Wrong ones aren't, because an AI believes them.
+Old notes are harmless. Wrong ones aren't, because an AI believes them. So every vault comes with these:
 
-- **When work is finished**, your AI updates the notes it made wrong.
-- **When direction changes**, say so. Your AI records the decision, marks the old one, and asks what to do with everything built on it.
-- **About once a month**, ask it to clean up the vault. It looks for broken links, numbers used twice, notes about code that's gone, and old entries to archive.
-- **The code wins.** If a note disagrees with it, your AI tells you.
+1. The highest number is the latest. A new entry gets the next number, counting folders and archived entries too.
+2. One entry is one short `NNN-name.md` with a `summary:` and a `status:`, made from `000-template.md`. Read it first, and open its other files only when needed.
+3. Before work with more than one step, write a plan in `02-plan/`. Check steps off as you finish them.
+4. No longer true? Mark it `outdated` or `superseded`, link the new one in `replaced-by:`, and list what else was built on it. If a note disagrees with the code, the code wins.
+5. Ask before deleting, moving or renaming notes, or putting private ones in git. Asked to clean up? List what you found and wait for a yes. Archive only when asked: move the entry and its files to `archive/<folder>/`.
 
-The layout is a starting point. You and your AI can change it, and what you agree on is written in your `AGENTS.md`. Deleting anything, or putting private notes in git, always needs your OK.
+You and your AI can change them. What you agree on is written in your `AGENTS.md`.
+
+About once a month, say "clean up the vault". Your AI lists broken links, numbers used twice and outdated notes, and changes nothing until you agree.
 
 ## Private or committed
 

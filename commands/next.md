@@ -21,7 +21,7 @@ If `AGENTS.md` or `CLAUDE.md` points to different folders, use those: projects c
 **folder mode:**
 1. List `tasks/next/*.md`, exclude `000-template.md`
 2. If `$ARGUMENTS` names a task (number or slug fragment), pick that one; otherwise pick the lowest number
-3. If `next/` is empty: report it, point at the active plan (`/apsolut-seshat:apsolut-plan`), stop
+3. If `next/` is empty: report it, point at the active plan (`/apsolut-seshat:plan`), stop
 4. If `doing/` already has a file, mention it — ask whether to resume that instead
 
 **bare mode:** read `TASKS.md`, pick the first `###` entry under `## next` (or the `$ARGUMENTS` match). Skip the `[task title …]` placeholder. If `## doing` already has an entry, ask whether to resume that instead.

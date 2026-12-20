@@ -20,6 +20,8 @@ A different mental model from bare→full. The notebook/sketchbook profile, used
 └── 09-reports/000-template.md      # dated measurements, cited by plans and decisions
 ```
 
+Each numbered folder also has an empty `_files/.gitkeep`, so the place for files is visible from the start.
+
 Differences from the bare→full track:
 - **One rule for every entry** — `NNN-name.md` holds what matters, and everything else is in `_files/NNN-name/` in the same folder. The name tells you where the files are, and a PDF or a 100 KB report gets a short description an AI can read instead. Example: `09-reports/004-pricing.md` and `09-reports/_files/004-pricing/report.html`
 - **`summary:` and `status:` in every entry** — find things by searching summaries, and never rely on something marked `outdated` or `superseded`

@@ -28,6 +28,18 @@ problems=$(
     [ "$tree" = "$(entries "$p")" ] || echo "profile $p: layout tree and template map list different folders"
   done
 
+  # every davinci folder shows where its files go
+  for d in "$TPL"/davinci/*/; do
+    [ -f "${d}_files/.gitkeep" ] || echo "${d#"$TPL"/} has no _files/.gitkeep"
+  done
+
+  # the five rules are the same everywhere they are written
+  rules() { tr -d '\r' < "$1" | grep -E '^[1-5]\. '; }
+  [ "$(rules "$REF/agents-md.md" | wc -l)" -eq 5 ] || echo "agents-md.md does not have five rules"
+  for f in "$TPL/davinci/README.md" README.md AGENTS.md; do
+    [ "$(rules "$f")" = "$(rules "$REF/agents-md.md")" ] || echo "the five rules in $f differ from agents-md.md"
+  done
+
   # 2. template variables: used in references/ <=> defined in the SKILL.md table
   used=$(grep -rhoE '\{\{[A-Z_]+\}\}' "$REF" | sort -u)
   defined=$(grep -E '^\| `\{\{' "$SKILL" | grep -oE '\{\{[A-Z_]+\}\}' | sort -u)

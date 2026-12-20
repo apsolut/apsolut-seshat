@@ -95,8 +95,8 @@ If the vault is already ignored by a rule the user didn't just choose (e.g. a gl
 ### Step 3 — Create `.apsolut/`
 
 **davinci profile (default):**
-- Copy `references/templates/davinci/` to `.apsolut/` as it is. It holds a short `README.md` and the 9 numbered folders, each with its `000-template.md`
-- Every entry is `NNN-name.md`; anything else it needs goes in `_files/NNN-name/` beside it. Don't create `_files/` now, it appears with the first entry that needs it
+- Copy `references/templates/davinci/` to `.apsolut/` as it is. It holds a short `README.md` and the 9 numbered folders, each with its `000-template.md` and an empty `_files/` (with a hidden `.gitkeep`, so copy hidden files too)
+- Every entry is `NNN-name.md`; anything else it needs goes in `_files/NNN-name/` beside it. The markdown stays in the folder itself
 - **Do not** create the un-numbered `screenshots/`/`files/` drop zones — davinci keeps binaries in numbered `07-files/`+`08-screenshots/` instead (Step 3b is skipped for davinci)
 - **Do not** create `fires/` — davinci has no incident track
 - Apply the davinci gitignore block in [Step 4](#step-4--update-gitignore)
@@ -136,29 +136,9 @@ If `git ls-files .apsolut/` lists files, the vault is already committed and an i
 
 **Committed vault:** append the block for the chosen track (if not already present). If another ignore rule covers the vault, put `!.apsolut/` above the block.
 
-**bare/minimal/standard/full:**
-
-```
-# apsolut: keep the drop-zone folders, ignore their contents
-.apsolut/screenshots/*
-!.apsolut/screenshots/.gitkeep
-.apsolut/files/*
-!.apsolut/files/.gitkeep
-```
-
-**davinci** (the `.md` descriptions stay in git, the files don't):
-
-```
-# apsolut (davinci): keep the descriptions, ignore the binaries
-.apsolut/07-files/*
-!.apsolut/07-files/*.md
-.apsolut/08-screenshots/*
-!.apsolut/08-screenshots/*.md
-```
+Copy the block for the profile from `references/gitignore-snippet.md`, under **Committed vault**, word for word.
 
 Binary contents are ephemeral by default. If a specific screenshot or file matters long-term (e.g. evidence for a fire entry, a signed contract PDF), force-add it with `git add -f`.
-
-See `references/gitignore-snippet.md` for details.
 
 ### Step 5 — `AGENTS.md` and `CLAUDE.md`
 
@@ -177,13 +157,14 @@ See `references/gitignore-snippet.md` for details.
 
 Substitute the template variables. The template is written for **davinci** — use it as it is.
 
-**For bare/minimal/standard/full:** these profiles have no `_files/` folders or `summary:` lines. Replace the **Entries** list with exactly this (bare: only the first line, with "file" instead of "folder"):
+**For bare/minimal/standard/full:** these profiles have no `_files/` or `summary:`. In **Rules for the notes**, leave out the `_files/` line and use these instead of rules 2 and 3:
 
 ```
-- A new entry gets the folder's highest number plus one, archived ones included. Never reuse or renumber.
-- Every entry is `NNN-name.md`. Start from the folder's `000-template.md`.
-- Tasks are numbered across `next/`, `doing/` and `done/` together, and linked by file name only, because their folder changes.
+2. Every entry is `NNN-name.md`, made from the folder's `000-template.md`. Read it first, and open other files only when needed.
+3. Work starts with a task in `tasks/next/`. Tasks are numbered across `next/`, `doing/` and `done/` together, and linked by file name only, because their folder changes.
 ```
+
+For **bare**, rule 2 is "Add entries to `TASKS.md`, `DECISIONS.md` and `FIRES.md`." and rule 3 is "Work starts with a task in `TASKS.md`."
 
 Keep the other sections as they are. Replace the Pointers list with these, keeping only the folders the profile creates:
 
@@ -247,14 +228,16 @@ Compare existing layout against that profile. Report:
 - Present but not in this profile (likely from a richer profile — leave them)
 - Missing `000-template.md` in any present folder (offer to add)
 - Missing `README.md` with the `<!-- apsolut-seshat: ... -->` line (offer to add; if there is a README of their own, offer to put only that line at the top)
+- **Older rules in `AGENTS.md`**: the sections **Entries**, **Keeping it true** and **Changing the vault** instead of **Rules for the notes**. Offer to replace them with the five rules from `references/agents-md.md`, using this vault's folder name and the profile's version of the rules (Step 5). Compare the sections with `references/old-rules.md`: lines that are there came from Seshat, so drop them. Keep every line the user added or changed, word for word, below the five rules. Leave the other sections alone. Show the new text, say which lines are the user's, and ask before changing anything. Offer the same for the rules in the vault's own `README.md`.
 - Missing pointers: no `AGENTS.md`, or a `CLAUDE.md` that doesn't import it (offer the [Step 5](#step-5--agentsmd-and-claudemd) lines)
 - Missing binary drop zones (offer to add): for bare/minimal/standard/full → `.apsolut/screenshots/` + `.apsolut/files/`; for davinci → `.apsolut/07-files/` + `.apsolut/08-screenshots/`
 - Legacy `project/artifacts/` at project root (note: convention moved binaries into `.apsolut/` — `files/` for bare→full, `07-files/` for davinci. Suggest moving contents — don't auto-move, may break tooling that points at the old path)
 - **davinci without a reports folder** (set up before it was added): offer it under the next free number, e.g. `10-reports/` if the vault already has its own `09-…/`, and set `id:` and the paths in the template to match. If any `NN-reports/` exists, it counts as present: don't renumber it or add a second one. Use that number in the `AGENTS.md` pointers too.
 - **davinci with extra numbered folders** the user added (e.g. `09-content/`): leave them, never renumber.
 - **davinci with un-numbered `screenshots/`/`files/`** (an older davinci setup): do **not** flag or "fix" these — some davinci projects deliberately added them. Treat as "present but not in profile — leave them."
+- **Numbered folders without an `.md`** (`004-old-name/`): offer to add a short `004-old-name.md` that says what's inside. Don't move or rename the folder.
 - **davinci in the older layout** (no `_files/`, lists of files in `000-template.md`, HTML reports next to each other): it still works. Leave it and keep following the rules in that vault's own templates. Mention the newer layout once, and convert only if the user asks: new entries first, old folders only if they want to update every link.
-- Run the check from `/apsolut-seshat:apsolut-maintain` and include its result.
+- Run the check from `/apsolut-seshat:maintain` and include its result.
 
 Ask user before adding. **Never delete.**
 
